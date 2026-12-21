@@ -21,7 +21,7 @@ function drawTicker(){sort();
   window.__TCNEWS=items;}
 function drawList(hi){if(!listEl)return;
   listEl.innerHTML=items.map(function(x,i){return '<article class="nrp-card'+(x._new?' is-new':'')+'" data-i="'+i+'" style="--d:'+i+'"><div class="nrp-meta">'+tag(x.tag)+'<time datetime="'+esc(x.date)+'">'+when(x)+'</time>'+(x._new?'<b class="nrp-new">New</b>':'')+'</div><h4>'+esc(x.title)+'</h4><p>'+esc(x.summary||'')+'</p><div class="nrp-act">'+
-    (x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.source||'Source')+' <span aria-hidden="true">↗</span></a>':'<span>'+esc(x.source||'')+'</span>')+
+    (x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.source||'Source')+' <span aria-hidden="true">↗</span></a>':'<span>'+esc(x.source||'')+'</span>')+
     '<button type="button" class="nrp-ask" data-ask="'+esc('Explain this update and what it means for me: '+x.title)+'">Ask Tutee AI</button></div></article>';}).join('');
   var c=checked(),u=panel.querySelector('.nrp-up');if(u)u.textContent=(live?'Live feed':'Latest updates')+(c?' · checked '+fmt(c):'');
   if(hi!=null){var el=listEl.querySelector('[data-i="'+hi+'"]');if(el){el.classList.add('is-hi');el.scrollIntoView({block:'nearest'});setTimeout(function(){el.classList.remove('is-hi');},1600);}}}
@@ -31,7 +31,7 @@ function build(){if(panel)return;
   document.body.appendChild(panel);listEl=panel.querySelector('.nrp-list');
   panel.querySelector('.nrp-x').addEventListener('click',close);
   panel.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-  panel.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#enquire"],[data-ask]');if(a)close();});}
+  panel.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#enquire"],a[href="#consultation-form"],[data-ask]');if(a)close();});}
 var opener=null;
 function open(i){build();drawList(i);panel.hidden=false;requestAnimationFrame(function(){panel.classList.add('on');});
   $all('[aria-controls="nrPanel"]').forEach(function(b){b.setAttribute('aria-expanded','true');});setTimeout(function(){panel.querySelector('.nrp-x').focus({preventScroll:true});},50);}
@@ -41,6 +41,7 @@ bar.addEventListener('click',function(e){var b=e.target.closest&&e.target.closes
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel&&panel.classList.contains('on'))close();});
 items.forEach(function(x){seen[x.id]=1;});
 drawTicker();
+build(); /* the hidden panel exists from the start, so the bar's aria-controls="nrPanel" always points at it */
 
 /* live feed: db collection "news", newest first; the embedded list stays when db is unavailable or empty */
 function connect(){

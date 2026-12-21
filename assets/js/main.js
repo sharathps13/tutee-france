@@ -753,7 +753,7 @@
      institution on the ONISEP register shows a dash rather than implying a
      ranking it doesn't hold. */
   function rankLabel(u) {
-    return u.ranked ? '#' + u.rank : '\u2014';
+    return u.ranked ? '#' + esc(u.rank) : '\u2014';
   }
 
   function initDirectory() {
@@ -763,7 +763,7 @@
     var all       = window.FR_UNIVERSITIES;
 
 
-    /* The bundled dataset above is the fallback; Supabase is the source of truth.
+    /* The bundled dataset above is the only data source: the Supabase project is retired and supabase-data.js is no longer loaded, so nothing calls this today.
 
        supabase-data.js calls this when a fresher copy arrives — it swaps the rows
 

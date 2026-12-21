@@ -50,7 +50,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 /* tiny safe markdown: **bold**, - bullets, [text](https|#anchor|mailto), paragraphs */
 function md(src){var lines=String(src||'').replace(/\r/g,'').split('\n'),h='',ul=false;
   function inl(t){t=esc(t);t=t.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<i>$2</i>');
-    t=t.replace(/\[([^\]]+)\]\(((?:https?:\/\/|#|mailto:)[^)\s]+)\)/g,function(m,a,u){var ext=/^https?:/.test(u);return '<a href="'+u+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+a+'</a>';});return t;}
+    t=t.replace(/\[([^\]]+)\]\(((?:https?:\/\/|#|mailto:)[^)\s]+)\)/g,function(m,a,u){var ext=/^https?:/.test(u);return '<a href="'+u+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+a+'</a>';});return t;}
   lines.forEach(function(l){var m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)$/);
     if(m){if(!ul){h+='<ul>';ul=true;}h+='<li>'+inl(m[1])+'</li>';return;}
     if(ul){h+='</ul>';ul=false;}
@@ -63,9 +63,9 @@ var KB=[];
 function kb(id,t,k,a,c){KB.push({id:id,t:t,k:k,a:a,c:c||[]});}
 function faq(q){for(var i=0;i<FAQ.length;i++)if(FAQ[i][1].indexOf(q)===0)return FAQ[i][2].join('\n\n');return '';}
 kb('about','About Tutee Connect',['tutee','about','company','agency','consultant','success','who','trust','experience'],
-  'Tutee Connect guides students from India to France, from choosing a course to your first week in Paris or beyond.\n\n- **99%** student visa success\n- **200+** French university tie-ups\n- **5,000+** students guided\n\nYour first consultation is free. [Book it here](#enquire).',['What services do you offer?','How does the process work?']);
+  'Tutee Connect guides students from India and the UAE to France, from choosing a course to your first week in Paris or beyond, with counselling offices in **Chennai** and **Dubai**.\n\n- **1,700+** English-taught programmes in France\n- Step-by-step Campus France, Études en France and VLS-TS guidance\n\nYour France profile review is free. [Request my France profile review](#consultation-form).',['What services do you offer?','How does the process work?']);
 kb('services','Our services',['service','consultation','package','what'],
-  'One team covers every stage, with **nine services** in three stages:\n\n- **Before you apply:** career consultation, language test prep (IELTS, TOEFL, PTE, DELF, TCF) and a university shortlist.\n- **Getting in:** Campus France and visa, documents and SOP, scholarships and loans.\n- **After you land:** housing and pre-departure, post-landing support (bank, insurance, CVEC, part-time work) and family migration planning.',['How does the process work?','Book a free consultation']);
+  'One team covers every stage, with **nine services** in three stages:\n\n- **Before you apply:** career consultation, language test prep (IELTS, TOEFL, PTE, DELF, TCF) and a university shortlist.\n- **Getting in:** Campus France and visa, documents and SOP, scholarships and loans.\n- **After you land:** housing and pre-departure, post-landing support (bank, insurance, CVEC, part-time work) and family migration planning.',['How does the process work?','Request my France profile review']);
 kb('steps','How it works',['step','start','apply','application','begin','plan','how'],
   'Most students start **9 to 12 months** before the September intake. Five steps:\n\n'+(HOW.length?HOW.map(function(s,i){return '- **'+(i+1)+'. '+s.t+'** ('+s.w+'): '+s.h+'.';}).join('\n'):'- Free call\n- Shortlist and apply\n- Campus France interview\n- Student visa\n- Fly and settle')+'\n\nStep 1 is a free call. [Start here](#enquire).',['How does Campus France work?','How do I apply for the visa?']);
 kb('why','Why France',['why','good','europe','eu','choose','worth'],
@@ -77,7 +77,7 @@ kb('cf','Campus France and Études en France',['campusfrance','etudes','platform
 kb('fr','French language',['french','speak','learn','fluent'],faq('Do I need to speak French'),['Which tests do I need?','Can I study in English?']);
 kb('eng','English-taught programmes',['english','taught','program','programme','course'],'France offers **1,700+ programmes taught in English**, so you can start without French and learn it alongside your degree. For English-taught programmes you usually need IELTS, TOEFL or PTE.',['Do I need to speak French?','Which universities are top ranked?']);
 kb('intake','Intakes and timeline',['intake','start','when','time','month','timeline'],faq('When should I start')+'\n\nThe Eiffel scholarship for 2027 has its own timeline: nominations close **6 January 2027**.',['How does the process work?','Tell me about scholarships']);
-kb('funds','Proof of funds',['funds','money','sponsor','financial','show','minimum','threshold'],faq('Do I need to show proof of funds')+'\n\n**Update:** from 1 August 2026 the minimum monthly amount for a French student visa went up by about 43% (Campus France India). Check the current figure on [France-Visas](https://france-visas.gouv.fr/en/assistant-visa), and we\'ll help you plan for it.',['Which banks give loans?','Tell me about scholarships']);
+kb('funds','Proof of funds',['funds','money','sponsor','financial','show','minimum','threshold'],faq('Do I need to show proof of funds')+'\n\nTuition and living costs in France depend on whether you choose a public university or a Grande École, your programme, city, and accommodation type. Because official fees and proof-of-funds rules vary by institution and intake, we verify current official university and Campus France figures alongside your scholarship and loan eligibility during your France profile review.\n\nYou can also check the official requirements on [France-Visas](https://france-visas.gouv.fr/en/assistant-visa).',['Which banks give loans?','Tell me about scholarships']);
 kb('arr','After you land',['arrival','validate','validation','first','week','cvec','insurance'],faq('What happens after I land'),['Can I work while I study?','Do you help with accommodation?']);
 kb('sch','Scholarships',['scholarship','fund','financial','aid'],faq('Can I get scholarships')+'\n\n- **Eiffel 2027** opens 2 Oct 2026, nominations close 6 Jan 2027, results in April 2027\n- **Charpak** scholarships for Indian students\n- **School scholarships** from individual institutions',['Which banks give loans?','Can I work while I study?']);
 kb('loan','Education loans and loan partners',['loan','fund','finance','collateral'],'We arrange **collateral and non-collateral** education loans through our banking partners in India, covering your studies and living costs in France, with fast approvals.\n\nOur loan partners:\n\n'+LOANS.map(function(l){return '- '+l;}).join('\n')+'\n\nLoan amounts and rates depend on your profile and the lender, so an advisor checks your eligibility. [Check loan eligibility](#enquire).',['Tell me about scholarships','Do I need proof of funds?']);
@@ -88,13 +88,13 @@ kb('post','After graduation',['graduate','stay','after','job','search','career',
 kb('alum','5-year alumni Schengen visa',['alumni','schengen','return','visit','back','leave'],faq('Is there a visa to come back'),['How long can I stay after I graduate?']);
 kb('pr','Permanent residence and citizenship',['resident','citizenship','card','settle','year'],faq('Can I get permanent residence')+'\n\nThe pathway: student visa (VLS-TS) → post-study job search → work permit, Talent permit or EU Blue Card → 10-year resident card → citizenship.',['How long can I stay after I graduate?','Can my family join me?']);
 kb('fam','Family',['family','bring','join','together','dependent'],faq('Can my family come with me'),['What is the Talent permit?','Can I get permanent residence?']);
-kb('talent','Talent permit and EU Blue Card',['talent','permit','blue','card','skilled'],'After graduating, you switch to a work permit with a job related to your studies that meets the salary threshold. Higher-skilled jobs open the multi-year **Talent permit** or the **EU Blue Card**. With a Talent permit, your spouse and children can join you, and your spouse may work.',['Can my family join me?','Can I get permanent residence?']);
+kb('talent','Talent permit and EU Blue Card',['talent','permit','blue','card','skilled'],'After graduating, you switch to a work permit with a job related to your studies that meets the salary threshold. Higher-skilled jobs open the multi-year **Talent permit** or the **EU Blue Card**. A Talent permit gives a separate accompanying-family route: your spouse and children can join you, and your spouse may work. Ordinary family reunification (regroupement familial) can also apply earlier, once residency, income and housing conditions are met.',['Can my family join me?','Can I get permanent residence?']);
 kb('house','Accommodation',['housing','stay','live','room'],faq('Do you help with accommodation'),['Can I get housing aid (APL)?','What happens after I land?']);
 kb('visa','Student visa (VLS-TS)',['visa','apply','process','long','biometric','france-visas'],(HOW[3]?HOW[3].p:'You apply for a long-stay student visa on France-Visas.')+'\n\nAfter arriving, you validate your VLS-TS online within three months. We prepare the France-Visas form, proof of funds and appointment with you, and check the file before you go.',['Do I need proof of funds?','What happens after I land?']);
-kb('refuse','Visa refusals',['refusal','success','chance','risk','visa'],'Our students have a **99% student visa success** rate. Most refusals happen at the "getting in" stage, from weak files, unclear study plans or missing funds proof, so we check your documents and SOP, run mock Campus France interviews and review the France-Visas file before you submit.\n\nIf you were refused before, an advisor can review what went wrong. [Talk to an advisor](#enquire).',['What do I need to apply?','How do I prepare for the interview?']);
+kb('refuse','Visa refusals',['refusal','success','chance','risk','visa'],'Most refusals happen at the "getting in" stage, from weak files, unclear study plans or missing funds proof, so we check your documents and SOP, run mock Campus France interviews and review the France-Visas file before you submit.\n\nIf you were refused before, an advisor can review what went wrong. [Talk to an advisor](#enquire).',['What do I need to apply?','How do I prepare for the interview?']);
 kb('int','Campus France interview',['interview','prepare','mock','question'],(HOW[2]?HOW[2].p:'')+' It usually takes about **20 minutes**.',['How do I apply for the visa?']);
 kb('lang','Language tests',['language','score','band','exam','test'],'For English-taught programmes you need **IELTS, TOEFL or PTE**. French-taught programmes ask for **DELF, DALF or TCF**. We run prep for all of them alongside your application. Required scores vary by programme, so we confirm them for your shortlist.',['Do I need to speak French?','What do I need to apply?']);
-kb('contact','Talk to an advisor',['contact','talk','speak','book','free','reach'],'You can talk to a real advisor for free:\n\n- [Chat on WhatsApp](https://wa.me/917358364959)\n- [Fill in the consultation form](#enquire), it takes about a minute\n- Email **'+MAIL+'**\n\nAn advisor answers for your exact profile, usually in one short call.',['What services do you offer?']);
+kb('contact','Talk to an advisor',['contact','talk','speak','book','free','reach'],'You can talk to a real advisor for free:\n\n- [Chat on WhatsApp](https://wa.me/917358364959)\n- [Request my France profile review](#consultation-form), it takes about a minute\n- Email **'+MAIL+'**\n\nAn advisor answers for your exact profile, usually in one short call.',['What services do you offer?']);
 kb('biz','Business schools and MBA',['business','mba','management','school'],'Our explorer includes **9 business schools**:\n\n'+UNIS.filter(function(u){return u.t==='biz';}).map(function(u){return '- **'+u.n+'**, '+u.c;}).join('\n')+'\n\n[Compare them in the explorer](#universities).',['Tell me about HEC Paris','Do I need GMAT?']);
 
 /* ---------- university lookups ---------- */
@@ -127,15 +127,22 @@ function list(us,max){return us.slice(0,max||8).map(function(u){return '- **'+u.
 function byRank(a,b){var x=parseInt((a.r||'9999').replace('=',''),10)||9999,y=parseInt((b.r||'9999').replace('=',''),10)||9999;return x-y;}
 
 /* ---------- local answer ---------- */
+/* TODO (content audit, Dec 2026) — before each release, type these into Ask Tutee AI and check the replies:
+   [ ] "tuition"         → the approved cost answer, with no euro amounts
+   [ ] "cost" / "fees"   → the approved cost answer, with no euro amounts
+   [ ] "proof of funds"  → proof-of-funds FAQ + the approved cost answer, with no amounts or percentages
+   [ ] "scholarship"     → no merit-waiver percentages
+   [ ] "family", "deadline" → the 15 Jan 2027 DAP / Hors DAP and family-reunification wording
+   [ ] University Explorer (UNIS in fr-main.js): no tuition figures or scholarship percentages (checked 21 Dec 2026: none) */
 var MONEY=/\b(fee|fees|tuition|cost|costs|costing|price|prices|pricing|charges?|expens\w*|cheap\w*|afford\w*|how much|lakhs?|crores?|euros?|rupees?|inr|eur|budget|package cost)\b|[€₹$]/;
 var ctx={uni:-1,last:''};
 function local(q){
   var f=fold(q).trim(),t=toks(q);
   if(/^(hi+|hello+|hey+|hiya|bonjour|salut|namaste|good (morning|afternoon|evening)|yo)\b[!. ]*$/.test(f))return {s:9,a:'Bonjour! I\'m **Tutee AI**. Ask me anything about studying in France: universities, Campus France, visas, scholarships, loans, work rights or settling in.',c:['How does the process work?','Which universities are top ranked?','Can I work while I study?']};
-  if(/^(thanks?|thank you|thx|ty|merci|great|cool|awesome|nice|perfect)\b/.test(f))return {s:9,a:'Avec plaisir! Anything else about France I can help with?',c:['Book a free consultation','Tell me about scholarships']};
-  if(/^(bye|goodbye|see you|au revoir|ciao)\b/.test(f))return {s:9,a:'Au revoir, and bonne chance! When you\'re ready, [book a free consultation](#enquire).',c:[]};
-  if(/\b(book|schedule)\b.*\b(consult|call|session|appointment)|free consultation|talk to (a |an )?(human|advisor|counsel)/.test(f))return {s:9,a:KB.filter(function(e){return e.id==='contact';})[0].a,c:['What services do you offer?']};
-  if(MONEY.test(f)&&!/\bloan|scholar|proof|funds|show|visa|work|earn/.test(f))return {s:9,money:1,a:'We don\'t list fees or prices on this page, because tuition and living costs vary by programme, city and year. An advisor will give you **current, exact figures** for your shortlist in the free consultation.\n\nTo plan funding, ask me about scholarships, education loans with our partner banks, or part-time work.',c:['Tell me about scholarships','Which banks give loans?','Book a free consultation']};
+  if(/^(thanks?|thank you|thx|ty|merci|great|cool|awesome|nice|perfect)\b/.test(f))return {s:9,a:'Avec plaisir! Anything else about France I can help with?',c:['Request my France profile review','Tell me about scholarships']};
+  if(/^(bye|goodbye|see you|au revoir|ciao)\b/.test(f))return {s:9,a:'Au revoir, and bonne chance! When you\'re ready, [request your France profile review](#consultation-form).',c:[]};
+  if(/\b(book|schedule)\b.*\b(consult|call|session|appointment)|free consultation|profile review|talk to (a |an )?(human|advisor|counsel)/.test(f))return {s:9,a:KB.filter(function(e){return e.id==='contact';})[0].a,c:['What services do you offer?']};
+  if(MONEY.test(f)&&!/\bloan|scholar|proof|funds|show|visa|work|earn/.test(f))return {s:9,money:1,a:'Tuition and living costs in France depend on whether you choose a public university or a Grande École, your programme, city, and accommodation type. Because official fees and proof-of-funds rules vary by institution and intake, we verify current official university and Campus France figures alongside your scholarship and loan eligibility during your France profile review.',c:['Tell me about scholarships','Which banks give loans?','Request my France profile review']};
   if(/\b(news|latest|updates?|announcements?|what'?s new|headlines?)\b/.test(f)&&!/\bvisa refus/.test(f)&&(window.__TCNEWS||[]).length){var N=window.__TCNEWS.slice(0,5);
     return {s:9,a:'Latest France study updates from our live news relay:\n\n'+N.map(function(x){return '- **'+(x.when||(function(p){return (+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][(+p[1]||1)-1]+' '+p[0];})(String(x.date).split('-')))+':** '+x.title+(x.url?' ([source]('+x.url+'))':'');}).join('\n')+'\n\nOpen **All updates** in the LIVE bar under the hero for summaries.',c:['What changed for proof of funds?','Tell me about scholarships']};}
   /* university by name, or "it/there" follow-ups */
@@ -170,9 +177,9 @@ function prompt(q,hint){var NW=(window.__TCNEWS||[]).slice(0,10).map(function(x)
   var rules='You are Tutee AI, the assistant on the Tutee Connect France landing page. Tutee Connect is an education consultancy that helps students, mainly from India, study in France.\n\n'+
   'Rules:\n- Answer the visitor\'s question helpfully and accurately, in 40 to 140 words. Use short paragraphs or "- " bullets and **bold** for key facts. No headings, no tables.\n'+
   '- Base answers about Tutee Connect, its services, partners and the facts below ONLY on the PAGE FACTS. For general questions about France, study abroad or student life, use your own knowledge, but say when something should be checked on an official site (campusfrance.org, france-visas.gouv.fr, service-public.gouv.fr).\n'+
-  '- NEVER state tuition fees, living-cost figures, loan amounts, interest rates, prices or service charges. Say an advisor gives exact current figures in the free consultation.\n'+
+  '- NEVER state tuition fees, living-cost figures, loan amounts, interest rates, prices or service charges. Say an advisor gives exact current figures in the France profile review.\n'+
   '- Never promise admission, a visa or a job. Do not invent deadlines, scores or rules.\n'+
-  '- When the answer depends on the visitor\'s own profile, end with a one-line nudge to book the free consultation using the markdown link [book a free consultation](#enquire).\n'+
+  '- When the answer depends on the visitor\'s own profile, end with a one-line nudge to request the France profile review using the markdown link [request your France profile review](#consultation-form).\n'+
   '- If the question is unrelated to studying, living or working in France, answer briefly and kindly, then steer back to how you can help with France.\n'+
   '- Reply in the visitor\'s language.\n\nPAGE FACTS\n'+facts()+(NW?'\n\n## Latest news (live relay on the page)\n'+NW:'');
   var msgs=[],h=hist.slice(-6);
@@ -181,7 +188,7 @@ function prompt(q,hint){var NW=(window.__TCNEWS||[]).slice(0,10).map(function(x)
   msgs.push({role:'user',content:first+h[0].q});
   h.forEach(function(x,i){msgs.push({role:'assistant',content:x.a});msgs.push({role:'user',content:i+1<h.length?h[i+1].q:q});});
   return msgs;}
-var FALLBACK='I don\'t have a checked answer for that one yet. An advisor can answer it for your exact profile in one short, free call.\n\n- [Book a free consultation](#enquire)\n- [Chat on WhatsApp](https://wa.me/917358364959)\n- Email **'+MAIL+'**';
+var FALLBACK='I don\'t have a checked answer for that one yet. An advisor can answer it for your exact profile in one short, free call.\n\n- [Request my France profile review](#enquire)\n- [Chat on WhatsApp](https://wa.me/917358364959)\n- Email **'+MAIL+'**';
 
 /* answer(text, onUpdate(html)) -> Promise<{html, chips, src}> */
 var ctl=null;
@@ -190,15 +197,15 @@ function answer(q,onUpdate){q=String(q||'').trim().slice(0,600);
   function done(a,c,src){hist.push({q:q,a:strip(a)});if(hist.length>12)hist.shift();return {html:md(a),chips:c||[],src:src,text:a};}
   if(strong)return Promise.resolve(done(L.a,L.c,'kb'));
   return getSample().then(function(s){
-    if(!s){return done(L.s>=3?L.a:FALLBACK,L.s>=3?L.c:['Book a free consultation','What services do you offer?'],L.s>=3?'kb':'fallback');}
+    if(!s){return done(L.s>=3?L.a:FALLBACK,L.s>=3?L.c:['Request my France profile review','What services do you offer?'],L.s>=3?'kb':'fallback');}
     if(ctl)try{ctl.abort();}catch(e){}
     ctl=new AbortController();var last=0,pend='',raf=0;
     function flush(){raf=0;onUpdate&&onUpdate(md(pend));}
     return s(prompt(q,L.s>=3?L.a:''),{cache:false,signal:ctl.signal,modelTier:'default',onText:function(u){pend=u.text||'';if(!raf)raf=requestAnimationFrame(flush);}})
-      .then(function(r){var a=(r&&r.text||'').trim();if(!a)a=L.s>=3?L.a:FALLBACK;return done(a,L.s>=3?L.c:['Book a free consultation'],'ai');},
+      .then(function(r){var a=(r&&r.text||'').trim();if(!a)a=L.s>=3?L.a:FALLBACK;return done(a,L.s>=3?L.c:['Request my France profile review'],'ai');},
         function(e){if(e&&e.code==='not_granted'){samp=null;sampState='none';}
           if(e&&e.name==='AbortError')throw e;
-          return done(L.s>=3?L.a:FALLBACK,L.s>=3?L.c:['Book a free consultation'],'fallback');});
+          return done(L.s>=3?L.a:FALLBACK,L.s>=3?L.c:['Request my France profile review'],'fallback');});
   });}
 window.TuteeAI={answer:answer,render:md};
 
@@ -215,11 +222,12 @@ function build(){if(root)return;
    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4l17.4-7.5c.8-.4.8-1.5 0-1.8L3.4 3.6c-.7-.3-1.4.3-1.2 1l1.7 6.1 9.1 1.3-9.1 1.3-1.7 6.1c-.2.7.5 1.3 1.2 1z"/></svg></button></form>'+
    '<p class="tai-note">AI answers can be wrong. Check key details with an <a href="#enquire">advisor</a>.</p>';
   document.body.appendChild(root);
+  if(fab)fab.setAttribute('aria-controls','tuteeAI'); /* only once #tuteeAI exists */
   logEl=root.querySelector('.tai-log');inEl=root.querySelector('#taiIn');chipsEl=root.querySelector('#taiChips');sendEl=root.querySelector('.tai-go');
   root.querySelector('.tai-x').addEventListener('click',close);
   root.querySelector('form').addEventListener('submit',function(e){e.preventDefault();ask(inEl.value);});
   root.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&window.matchMedia('(max-width:620px)').matches)close();
-    var b=e.target.closest&&e.target.closest('.tai-chip');if(b)ask(b.dataset.q==='Book a free consultation'?'book a free consultation':b.dataset.q);});
+    var b=e.target.closest&&e.target.closest('.tai-chip');if(b)ask(b.dataset.q);});
   root.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   bubble('bot',md('Bonjour! I\'m **Tutee AI**, your France study expert. Ask me about universities, Campus France, visas, scholarships, loans, work rights or settling in.'));
   chips(SUG);}
@@ -233,12 +241,13 @@ function ask(q){q=String(q||'').trim();if(!q||busy)return;busy=true;inEl.value='
    .then(function(r){if(!b){t.remove();b=bubble('bot',r.html);}else b.innerHTML=r.html;if(r.src==='ai')b.insertAdjacentHTML('beforeend','<span class="tai-src">Answered by Claude · check key details with an advisor</span>');
      chips(r.chips);var top=b.offsetTop-logEl.offsetTop-10;logEl.scrollTop=b.offsetHeight>logEl.clientHeight-40?top:logEl.scrollHeight;},function(){if(t.parentNode)t.remove();})
    .then(function(){busy=false;sendEl.disabled=false;});}
-var fab=null;
-function open(){build();root.hidden=false;opened=true;requestAnimationFrame(function(){root.classList.add('on');});fab&&fab.setAttribute('aria-expanded','true');document.documentElement.classList.add('tai-open');
+var fab=null,ret=null;
+/* remember what opened the panel, so closing it puts focus back there (the floating button if that is gone or hidden) */
+function open(){if(!opened){var ae=document.activeElement;ret=ae&&ae!==document.body&&!(root&&root.contains(ae))?ae:null;}build();root.hidden=false;opened=true;requestAnimationFrame(function(){root.classList.add('on');});fab&&fab.setAttribute('aria-expanded','true');document.documentElement.classList.add('tai-open');
   if(!window.matchMedia('(pointer:coarse)').matches)setTimeout(function(){inEl.focus({preventScroll:true});},260);}
 function close(){if(!root)return;root.classList.remove('on');opened=false;fab&&fab.setAttribute('aria-expanded','false');document.documentElement.classList.remove('tai-open');
-  setTimeout(function(){if(!opened)root.hidden=true;},300);fab&&fab.focus({preventScroll:true});}
-fab=document.createElement('button');fab.type='button';fab.className='tai-fab';fab.setAttribute('aria-controls','tuteeAI');fab.setAttribute('aria-expanded','false');
+  setTimeout(function(){if(!opened)root.hidden=true;},300);var to=ret&&ret.isConnected&&ret.getClientRects().length?ret:fab;ret=null;to&&to.focus({preventScroll:true});}
+fab=document.createElement('button');fab.type='button';fab.className='tai-fab';fab.setAttribute('aria-expanded','false');
 fab.innerHTML='<span class="tai-orb" aria-hidden="true">'+ORB+'</span><span class="tai-lbl">Ask Tutee AI</span>';
 fab.addEventListener('click',function(){opened?close():open();});
 document.body.appendChild(fab);

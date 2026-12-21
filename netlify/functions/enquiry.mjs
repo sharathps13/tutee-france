@@ -16,8 +16,9 @@
  *   APPS_SCRIPT_TOKEN  required  the value saved by setFranceToken() in Apps Script
  *   ALLOWED_ORIGINS    optional  comma-separated, e.g. https://tutee-france.netlify.app
  *
- * Reached at /.netlify/functions/enquiry; netlify.toml rewrites POST /api/enquiry
- * to it.
+ * Served at /api/enquiry by the `config` export at the bottom of this file, which
+ * also sets the rate limit. There is no netlify.toml rule for it. Any other
+ * spelling of that path (/API/enquiry, /api/enquiry/) gets a 404.
  *
  * GET /api/enquiry answers a health check that says whether the variables are
  * present (never what they are). GET /api/enquiry?check=1 also pings the Apps
@@ -50,6 +51,11 @@ export function toLead(b, token) {
     + (utm.length ? ' (' + utm.join(' / ') + ')' : '');
   const city = clean(b.origin_city, 60);
   const phone = clean(b.phone || `${b.country_code ?? ''} ${b.phone_number ?? ''}`, 40);
+  // Target intake (Sept 2027 / Jan 2028 / 2028+ / Not sure yet). The original Apps
+  // Script has fixed columns, so it also rides in `course` and `destination`.
+  const intake = clean(b.targetIntake, 40);
+  const contact = clean(b.contact_method, 40);   // "WhatsApp / Phone" or "Email"
+  const course = clean(b.course, 300);
   return {
     token,
     country: COUNTRY,
@@ -58,12 +64,16 @@ export function toLead(b, token) {
     email: clean(b.email, 200),
     state: clean(b.state, 80),
     shortlist: clean(b.shortlist, 1500),
-    course: clean(b.course, 300),
+    course: [course, intake && `Intake: ${intake}`].filter(Boolean).join(' · '),
+    targetIntake: intake,
+    contact_method: contact,
     lead_source: leadSource,
     call_time: clean(b.call_time, 80),
     // The message also rides in `destination` ("Interested In" in the email),
     // because the original Apps Script has no separate message field.
     destination: 'France' + (city ? ` (flying from ${city})` : '')
+      + (contact ? ` · Preferred contact: ${contact}` : '')
+      + (intake ? ` · Intake: ${intake}` : '')
       + (clean(b.message, 1500) ? ` · Message: ${clean(b.message, 500)}` : ''),
     message: clean(b.message, 1500),
     page: clean(b.page, 200),
@@ -107,15 +117,38 @@ function checkPhone(cc,raw){
 /** Server-side mirror of the form's checks. Returns an error message or null. */
 export function validate(lead) {
   if (lead.name.length < 2) return 'Please enter your name.';
-  if (!EMAIL_RE.test(lead.email)) return 'Please enter a valid email address.';
-  const m = /^(\+\d{1,4})\s*(.*)$/.exec(lead.phone);
-  const res = m ? checkPhone(m[1], m[2]) : checkPhone('', lead.phone);
-  if (!res.ok) return res.msg;
-  lead.phone = res.e164;          // stored the same way for every lead: "+91 9812312345"
+  // The form asks for one preferred contact: a WhatsApp/phone number or an email address.
+  const hasEmail = lead.email !== '';
+  const hasPhone = /\d/.test(lead.phone);
+  if (!hasEmail && !hasPhone) return 'Please give a WhatsApp/phone number or an email address.';
+  if (hasEmail && !EMAIL_RE.test(lead.email)) return 'Please enter a valid email address.';
+  if (hasPhone) {
+    const m = /^(\+\d{1,4})\s*(.*)$/.exec(lead.phone);
+    const res = m ? checkPhone(m[1], m[2]) : checkPhone('', lead.phone);
+    if (!res.ok) return res.msg;
+    lead.phone = res.e164;        // stored the same way for every lead: "+91 9812312345"
+  }
   return null;
 }
 
+// Netlify sends every spelling of the path in `config` (below) to this function:
+// /API/enquiry, /api/enquiry/ and /api/%65nquiry all arrive here, and Netlify
+// doesn't document whether they share the rate-limit count with /api/enquiry.
+// The page only ever uses the exact path, so any other spelling gets a 404 before
+// any work is done and can't be used to get around the limit. A path that isn't a
+// spelling of /api/enquiry at all is let through unchanged.
+const OWN_PATH = '/api/enquiry';
+export function isOtherSpelling(reqUrl) {
+  let path;
+  try { path = new URL(reqUrl).pathname; } catch { return false; }
+  if (path === OWN_PATH) return false;
+  let decoded = path;
+  try { decoded = decodeURIComponent(path); } catch { /* malformed escape: compare as is */ }
+  return decoded.toLowerCase().replace(/\/{2,}/g, '/').replace(/\/+$/, '') === OWN_PATH;
+}
+
 export default async function (req) {
+  if (isOtherSpelling(req.url)) return json(404, { success: false, message: 'Not found.' });
   const url = (process.env.APPS_SCRIPT_URL || '').trim();
   const token = (process.env.APPS_SCRIPT_TOKEN || '').trim();
 
@@ -204,6 +237,16 @@ export default async function (req) {
   }
 }
 
-// No `export const config = { path }` on purpose: a custom path takes the
-// function off /.netlify/functions/enquiry, which is exactly where the
-// /api/enquiry redirect in netlify.toml points, and every request 404s.
+// The function declares its own URL. With a custom path Netlify routes
+// /api/enquiry (in any letter case) to it and no longer serves it at
+// /.netlify/functions/enquiry, the address the old netlify.toml rewrite used and
+// which anyone could call directly.
+// netlify.toml must not rewrite /api/enquiry to /.netlify/functions/enquiry
+// again: a forced rule wins over this path and leads to an address that no
+// longer exists, so every enquiry would 404 (it happened on the Malaysia site).
+// rateLimit: at most 10 requests a minute per visitor (Netlify answers 429
+// above that), enough for retries and the GET health check.
+export const config = {
+  path: '/api/enquiry',
+  rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ['ip', 'domain'] },
+};
