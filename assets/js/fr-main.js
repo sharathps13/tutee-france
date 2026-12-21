@@ -548,6 +548,76 @@ $$('.fcard.fr').forEach(function(c){c.insertAdjacentHTML('afterbegin','<span cla
 })();
 
 /* ---------- stories: review wheel ---------- */
+/* Real Google reviews of Tutee Connect, Virugambakkam, Chennai, copied word for word from the Google Maps listing on
+   21 Dec 2026 (the 5 reviews Google shows first, in its order; rating 4.8 from 99 reviews on that date).
+   TODO: refresh these from the listing every few months, and keep the reviewers' wording exactly as written. */
+var TC_REVIEWS={
+ "ok": true,
+ "asOf": "December 2026",
+ "place": {
+  "name": "Tutee Connect",
+  "rating": 4.8,
+  "userRatingCount": 99,
+  "reviewsUri": "https://www.google.com/maps/place/Tutee+Connect/@13.0474233,80.1947789,17z/data=!4m8!3m7!1s0x3a526767b6281c3b:0xa7cc09894af9a2d3!8m2!3d13.0474233!4d80.1947789!9m1!1b1!16s%2Fg%2F11tnnk7_zz"
+ },
+ "reviews": [
+  {
+   "author": "Hariprakash Palanisamy",
+   "rating": 5,
+   "relative": "December 2026",
+   "role": "MSc, Coventry University (UK)",
+   "text": "I had a genuinely great experience with Tutee Connect throughout my journey to pursue an MSc in Air Transport Management at Coventry University in the UK. From day one, their team provided dependable, stress-free support and handled every stage of the process seamlessly.\nA special thank you to Ms.Kaniska, who guided me thoroughly from the very beginning. Kaniska always responded whenever I called, arranged everything accurately, and even took the time to clear my doubts outside regular working hours.\nI am equally grateful to Ms.Roja from the Passport and Immigration team for making my visa processing and pre-departure preparation completely smooth. Every query was resolved on the spot with clear, step-by-step guidance—and Roja even responded on Sundays at times to make sure there were no delays.\nWhat I appreciate most is that their support did not stop once I received my visa. Even after arriving in the UK, they still answer my calls promptly and continue to guide me whenever I need help. I wholeheartedly recommend Tutee Connect to anyone looking for reliable, end-to-end support to study in the UK.",
+   "lang": "en",
+   "reviewUri": "https://www.google.com/maps/place/Tutee+Connect/@13.0474233,80.1947789,17z/data=!4m8!3m7!1s0x3a526767b6281c3b:0xa7cc09894af9a2d3!8m2!3d13.0474233!4d80.1947789!9m1!1b1!16s%2Fg%2F11tnnk7_zz",
+   "authorUri": "",
+   "photoUri": ""
+  },
+  {
+   "author": "Dhanush Sivakumar",
+   "rating": 5,
+   "relative": "October 2026",
+   "role": "MSc offer, Nottingham Trent University (UK)",
+   "text": "Hiii i am Dhanush Sivakumar...\nI’m really happy with my experience with Tutee Connect throughout my study-abroad journey. I have received an offer for MSc Medical Imaging at Nottingham Trent University, UK, and I had a great experience with the entire Tutee Connect team.\n\nThey provided excellent counselling and guidance in choosing the right course and university based on my interests and career plans. Even after receiving the offer, they continued to support me with the next steps and connected me with their bank teams for the education loan process, accommodation and  flight ticket bookings.\n\nA very special thanks to Kanishka Mam. She deserves a huge appreciation for the way she guided and supported me throughout my entire process. She was always patient, approachable, and ready to clear all my doubts, even when I had so many questions. She kept guiding me at every step and made sure everything was properly taken care of. Her constant support and encouragement gave me a lot of confidence during my journey.\n\nAlso, a special thanks to Roja Mam, who made my visa process much smoother. Her guidance with the documentation and visa process made everything stress-free and hassle-free for me. I truly appreciate her support and the effort she put into making the process easier.\n\nOverall, I’m really grateful to Tutee Connect for making my journey smoother and stress-free. I would definitely recommend Tutee Connect to students planning to pursue higher studies abroad.",
+   "lang": "en",
+   "reviewUri": "https://www.google.com/maps/place/Tutee+Connect/@13.0474233,80.1947789,17z/data=!4m8!3m7!1s0x3a526767b6281c3b:0xa7cc09894af9a2d3!8m2!3d13.0474233!4d80.1947789!9m1!1b1!16s%2Fg%2F11tnnk7_zz",
+   "authorUri": "",
+   "photoUri": ""
+  },
+  {
+   "author": "Saigayathri",
+   "rating": 4,
+   "relative": "November 2026",
+   "role": "Canada study permit",
+   "text": "I would like to express my heartfelt gratitude to the entire team for their constant support and guidance throughout my Canada study permit journey.\n\nA special thanks to Pradeep, who initially handled my application process and guided me through the starting stages.\n\nMy sincere appreciation to Karthikeyan for helping me with college selection, the application process, and education loan assistance. His support made these important steps much easier.\n\nA big thank you to Rojashree for guiding me throughout the visa processing and keeping me supported during the waiting period.\n\nI would also like to thank Manikandan and Sathish, for their guidance, coordination, and overall support throughout the process.\n\nMoving abroad for higher studies is a big dream and an important decision, and having a supportive team makes the journey much smoother and less stressful.\n\nI'm extremely happy to have received my passport submission request from IRCC, and I'm grateful to everyone who played a part in making this journey possible.\n\nThank you all for your dedication, patience, and continuous support. I truly appreciate the entire team and would happily recommend their services to anyone planning to study abroad!",
+   "lang": "en",
+   "reviewUri": "https://www.google.com/maps/place/Tutee+Connect/@13.0474233,80.1947789,17z/data=!4m8!3m7!1s0x3a526767b6281c3b:0xa7cc09894af9a2d3!8m2!3d13.0474233!4d80.1947789!9m1!1b1!16s%2Fg%2F11tnnk7_zz",
+   "authorUri": "",
+   "photoUri": ""
+  },
+  {
+   "author": "Navin",
+   "rating": 5,
+   "relative": "October 2026",
+   "role": "Cardiff University (UK)",
+   "text": "Exceptional End-to-End Support\nHighly Recommend Tutee Connect!\nI cannot thank Tutee Connect enough for making my dream of studying abroad a reality. From the very beginning of my college application to Cardiff University all the way up to my arrival in the UK, their team provided phenomenal, stress free support.\nA special thanks to my processing coordinator, Karthikeyan, who expertly navigated the university application and the educational loan process. The visa stage can often be the most daunting part of moving abroad, but my visa coordinator, Roja, handled everything flawlessly and kept me confident throughout.\nWhat truly sets Tutee Connect apart is how far they go for their students. They didn't just stop at getting me admitted and securing my visa; they helped me lock down my accommodation, book my flight tickets, and even arranged a SIM card so I was connected the moment I landed.\nFinally, a huge shoutout to Sasikumar and Iniya for their continuous, unwavering support until the very last step of my journey. Knowing I had such a dedicated team checking in on me gave me immense peace of mind. If you are planning to study abroad, you are in the best possible hands with Tutee Connect!\n— Navin",
+   "lang": "en",
+   "reviewUri": "https://www.google.com/maps/place/Tutee+Connect/@13.0474233,80.1947789,17z/data=!4m8!3m7!1s0x3a526767b6281c3b:0xa7cc09894af9a2d3!8m2!3d13.0474233!4d80.1947789!9m1!1b1!16s%2Fg%2F11tnnk7_zz",
+   "authorUri": "",
+   "photoUri": ""
+  },
+  {
+   "author": "Baktho",
+   "rating": 5,
+   "relative": "November 2026",
+   "role": "Russell Group university (UK)",
+   "text": "I would like to express my genuine and sincerest gratitude to the tutee team.\nThe process first started with manikandan and Iniya vendan. They both were so helpful in helping me choose a country based on my goals and needs. I was assigned a personal partner- Kanishka, (and her manager Sasikumar) I hold genuine gratitude for them. Kanishka was there through every step of the process for me, starting with NZ. Thankfully i had started the process an year and half ago, so i had plenty of time for my target intake.\n\nUnlike other consultancies tutee does not have country and uniwise restrictions. So i could apply for any uni i wanted not just ones they had tie ups with, though for some of it i had to pay application fees to the uni which is fair. They helped me prepare for ielts and other things that were necessary.\n\nLater down the line, things happened and my goals changed, i had to change my country from NZ to Australia, and apply for top unis there, i even got the top 2 unis there. Unfortuntely, the change in immigration rules and the fee was beyond me, but even then they sat with me and helped me choose another country based on both my requirements and immigration rules, which was done by the visa team, mainly Roja, from visa team for me, she was really helpful with each step of the process they even had their members conduct mock interviews for any visa related interviews that might happen. Later i chose Eu, we took our time with research and finalised UK for me. In which i got into a great russel group uni (didnt have to pay application fee for most UK unis). From the start of it all till i got my visa and even further beyond, tutee was absolutely worth the investment for me. I would recommend tutee to anyone who wants to pursue education abroad.",
+   "lang": "en",
+   "reviewUri": "https://www.google.com/maps/place/Tutee+Connect/@13.0474233,80.1947789,17z/data=!4m8!3m7!1s0x3a526767b6281c3b:0xa7cc09894af9a2d3!8m2!3d13.0474233!4d80.1947789!9m1!1b1!16s%2Fg%2F11tnnk7_zz",
+   "authorUri": "",
+   "photoUri": ""
+  }
+ ]
+};
 /* Real Google reviews (Places API (New) via /api/reviews). Fetched once per visit, kept in memory only
    (Google's policies don't allow storing review content), shown in Google's order (relevance).
    No sample testimonials and no hardcoded ratings: with no data the section shows a link to the Google Maps listing. */
@@ -574,14 +644,11 @@ $$('.fcard.fr').forEach(function(c){c.insertAdjacentHTML('afterbegin','<span cla
     box.hidden=false;}
   var loaded=false;
   function load(){if(loaded)return;loaded=true;
-    if(!/^https?:$/.test(location.protocol)){fallback();return;}
-    var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort();},10000);
-    fetch('/api/reviews',{headers:{'Accept':'application/json'},signal:ctl?ctl.signal:undefined}).then(function(r){return r.json().catch(function(){return {ok:false};});})
-      .then(function(d){clearTimeout(to);if(d&&d.place&&/^https:\/\//.test(d.place.reviewsUri||''))MAPS=d.place.reviewsUri;if(!d||!d.ok)return fallback();render(d);})
-      .catch(function(){clearTimeout(to);fallback();});}
+    /* the reviews are part of the page (TC_REVIEWS above), so no request is made */
+    var d=window.TC_REVIEWS||TC_REVIEWS;if(d&&d.place&&/^https:\/\//.test(d.place.reviewsUri||''))MAPS=d.place.reviewsUri;if(!d||!d.ok)return fallback();render(d);}
   function render(d){var p=d.place||{},R=(d.reviews||[]).filter(function(r){return r&&r.text;}).slice(0,5),n=R.length;
     var head='';
-    if(typeof p.rating==='number'&&p.userRatingCount)head='<div class="gr-score"><b>'+p.rating.toFixed(1)+'</b><span class="gr-st" role="img" aria-label="Rated '+p.rating.toFixed(1)+' out of 5 on Google">'+stars(p.rating)+'</span><span class="gr-ct">'+p.userRatingCount.toLocaleString('en-IN')+' Google review'+(p.userRatingCount===1?'':'s')+'</span></div>';
+    if(typeof p.rating==='number'&&p.userRatingCount)head='<div class="gr-score"><b>'+p.rating.toFixed(1)+'</b><span class="gr-st" role="img" aria-label="Rated '+p.rating.toFixed(1)+' out of 5 on Google">'+stars(p.rating)+'</span><span class="gr-ct">'+p.userRatingCount.toLocaleString('en-IN')+' Google review'+(p.userRatingCount===1?'':'s')+(d.asOf?' <small class="gr-asof">('+esc(d.asOf)+')</small>':'')+'</span></div>';
     sum.innerHTML=head+'<p class="gr-line">'+(n?'Sorted by relevance · Reviews from ':'Reviews on ')+GM+'</p><a class="gr-all" href="'+(url(p.reviewsUri)||MAPS)+'" target="_blank" rel="noopener noreferrer">Read all reviews on Google Maps <span aria-hidden="true">↗</span></a>';
     if(!n){fallback();return;}
     wrap.hidden=false;enqCard(R,p);wheel(R);}
@@ -603,7 +670,7 @@ $$('.fcard.fr').forEach(function(c){c.insertAdjacentHTML('afterbegin','<span cla
       q.innerHTML='<div class="qm" aria-hidden="true">“</div>'+(typeof r.rating==='number'?'<div class="stars" role="img" aria-label="'+r.rating+' out of 5 stars">'+stars(r.rating)+'</div>':'')
         +'<q class="gr-q" id="grQ"'+(r.lang?' lang="'+esc(r.lang)+'"':'')+'>'+esc(r.text)+'</q>'
         +'<button type="button" class="gr-more" aria-expanded="false" aria-controls="grQ" hidden>Read more</button>'
-        +'<span class="gr-lab">'+label(r)+'</span><figcaption class="who">'+(au?'<a href="'+au+'" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">'+av+'</a>':av)+'<span>'+nm+'<span><time'+dt+'>'+esc(when(r))+'</time>'+(rv?' · <a class="gr-src" href="'+rv+'" target="_blank" rel="noopener noreferrer">View on Google</a>':'')+'</span></span></figcaption>';
+        +'<span class="gr-lab">'+label(r)+'</span><figcaption class="who">'+(au?'<a href="'+au+'" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">'+av+'</a>':av)+'<span>'+nm+'<span>'+(r.role?esc(r.role)+' · ':'')+'<time'+dt+'>'+esc(when(r))+'</time>'+(rv?' · <a class="gr-src" href="'+rv+'" target="_blank" rel="noopener noreferrer">View on Google</a>':'')+'</span></span></figcaption>';
       var qq=$('.gr-q',q),mb=$('.gr-more',q);qq.classList.add('gr-clamp');
       requestAnimationFrame(function(){if(qq.scrollHeight>qq.clientHeight+2)mb.hidden=false;});
       mb.addEventListener('click',function(){var open=mb.getAttribute('aria-expanded')==='true';qq.classList.toggle('gr-clamp',open);mb.setAttribute('aria-expanded',String(!open));mb.textContent=open?'Read more':'Show less';stop();});
@@ -992,8 +1059,10 @@ form.addEventListener('submit',function(e){e.preventDefault();if(sending)return;
 });
 
 /* ---------- copy email ---------- */
-$('#copyMail').addEventListener('click',function(){var t='business@tuteeconnect.com',ok=$('#mailOk');var done=function(){ok.hidden=false;setTimeout(function(){ok.hidden=true;},1800);};
+if($('#copyMail'))$('#copyMail').addEventListener('click',function(){var t='business@tuteeconnect.com',ok=$('#mailOk');var done=function(){ok.hidden=false;setTimeout(function(){ok.hidden=true;},1800);};
   try{navigator.clipboard.writeText(t).then(done,function(){selectTx();});}catch(e){selectTx();}
   function selectTx(){var r=document.createRange();r.selectNodeContents($('#mailTx'));var s=getSelection();s.removeAllRanges();s.addRange(r);}});
 window.__TC={FAQ:FAQ,UNIS:UNIS,HOW:HOW};
 })();
+/* footer "All 26 institutions" opens the university explorer, like the button in the Universities section */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-open-explorer]');if(!a)return;var b=document.getElementById('utOpen');if(!b)return;e.preventDefault();b.click();});
