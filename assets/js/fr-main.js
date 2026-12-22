@@ -1,23 +1,41 @@
 (function(){
-var SRC0='<!doctype html>'+document.documentElement.outerHTML,FAVI='data:image/png;base64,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';
+var SRC0N=(function(){var d=document.documentElement;try{if(!d.querySelector('noscript'))return document.implementation.createHTMLDocument('').importNode(d,true);}catch(_){}return d.outerHTML;})(),/* the page as first parsed: kept in an inert document (nothing in it loads) and turned into text only when the explorer opens in a new tab; plain text if the page ever has a <noscript> (an inert document would escape its contents) */
+    FAVI='data:image/png;base64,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';
 /* favicon: the Tutee Connect mark (added at runtime too, in case the host drops head tags) */
 (function(){if(!document.querySelector('link[rel="icon"]')){var l=document.createElement('link');l.rel='icon';l.type='image/png';l.href=FAVI;document.head.appendChild(l);}})();
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var eur=function(n){return '€'+Math.round(n).toLocaleString('en-IE');};
 /* perf: canvases drop to ~10 fps while the page is being scrolled, so scrolling always wins */
-var __offIO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-off',!e.isIntersecting);});},{rootMargin:'200px 0px'}):null;
+var __offIO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.remove('off0');e.target.classList.toggle('is-off',!e.isIntersecting);});},{rootMargin:'200px 0px'}):null;
 addEventListener('DOMContentLoaded',function(){if(__offIO)$$('main>section,footer,.ux,.nr').forEach(function(el){__offIO.observe(el);});});
 var __scrT=0;addEventListener('scroll',function(){__scrT=performance.now();},{passive:true});function scrolling(n){return (n||performance.now())-__scrT<160;}
+/* ---------- performance: below-the-fold widgets start shortly before they scroll into view (about 1.5 screens
+   ahead) or once the page is idle after loading, whichever comes first, one widget per task, so the first load
+   stays light and nothing is ever visibly late. lazyRun() returns a function that starts the widget at once. */
+var __lzQ=[],__lzBusy=false,__lzIdle=[];
+function __lzPump(){if(__lzBusy||!__lzQ.length)return;__lzBusy=true;setTimeout(function(){__lzBusy=false;var f=__lzQ.shift();if(f){try{f();}catch(e){setTimeout(function(){throw e;});}}__lzPump();},0);}
+function lazyRun(el,fn,soon){if(typeof el==='string')el=document.querySelector(el);var st=0;
+  function run(){if(st===2)return;st=2;fn();}
+  function queue(){if(st)return;st=1;__lzQ.push(run);__lzPump();}
+  if(soon){queue();return run;}   /* widgets that set their section's height start right away, just in a task of their own */
+  if(!el||!('IntersectionObserver' in window)){run();return run;}
+  var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting;})){io.disconnect();queue();}},{rootMargin:'150% 0px 150% 0px'});io.observe(el);
+  __lzIdle.push(function(){io.disconnect();queue();});return run;}
+addEventListener('load',function(){var ric=window.requestIdleCallback||function(cb){return setTimeout(cb,250);};
+  (function next(){if(!__lzIdle.length)return;ric(function(){var f=__lzIdle.shift();if(f)f();next();},{timeout:4000});})();});
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 
+/* ---------- region: index-ae.html (served to visitors in the UAE) carries data-region="ae" ---------- */
+var AE=document.documentElement.getAttribute('data-region')==='ae';
+var WA=AE?'https://wa.me/971553799068':'https://wa.me/917358364959';
 /* ---------- nav ---------- */
 var nav=$('#nav'),prog=$('#progress'),fc=$('#floatCta');
 var heroVis=true,enqVis=false;
 var heroEl=$('#home'),navTick=false,navOn=null;
 function onScroll(){navTick=false;var h=document.documentElement,y=h.scrollTop||window.pageYOffset||0;var p=y/(h.scrollHeight-h.clientHeight||1);prog.style.transform='scaleX('+Math.min(1,Math.max(0,p))+')';
   var on=y>40;if(on!==navOn){navOn=on;nav.classList.toggle('is-scrolled',on);}}
-window.addEventListener('scroll',function(){if(!navTick){navTick=true;requestAnimationFrame(onScroll);}},{passive:true});onScroll();
+window.addEventListener('scroll',function(){if(!navTick){navTick=true;requestAnimationFrame(onScroll);}},{passive:true});navTick=true;requestAnimationFrame(onScroll);
 var mb=$('#menuBtn'),mm=$('#mobileMenu');
 var mmS=$('#mmShade');function mmSet(o){mm.hidden=!o;if(mmS)mmS.hidden=!o;mb.setAttribute('aria-expanded',String(o));}
 mb.addEventListener('click',function(){mmSet(mm.hidden);});
@@ -31,7 +49,7 @@ var mbar=$('#mbar');function mbarSet(on){if(!mbar)return;mbar.classList.toggle('
 (function(){if(!window.matchMedia)return;var mq=matchMedia('(max-width:700px)');
   $$('.why-grid,.fund-grid').forEach(function(r){var n=r.children.length,d=document.createElement('div');d.className='m-dots';d.setAttribute('aria-hidden','true');d.innerHTML=new Array(n+1).join('<i></i>');r.parentNode.insertBefore(d,r.nextSibling);
     var dots=d.children,t=0;function upd(){t=0;var w=r.children[0]?r.children[0].offsetWidth+12:1,i=Math.round(r.scrollLeft/w);if(r.scrollLeft+r.clientWidth>=r.scrollWidth-4)i=n-1;for(var k=0;k<n;k++)dots[k].classList.toggle('on',k===i);}
-    r.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(upd);},{passive:true});upd();
+    r.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(upd);},{passive:true});requestAnimationFrame(upd);
     function vis(){d.style.display=mq.matches?'':'none';}vis();try{mq.addEventListener('change',vis);}catch(e){mq.addListener&&mq.addListener(vis);}});})();
 if('IntersectionObserver' in window){
   new IntersectionObserver(function(e){heroVis=e[0].isIntersecting;fc.classList.toggle('show',!heroVis&&!enqVis);mbarSet(!heroVis&&!enqVis);document.documentElement.classList.toggle('in-hero',heroVis);},{threshold:.2}).observe($('#home'));
@@ -97,7 +115,8 @@ var NS='http://www.w3.org/2000/svg';
     hit.style.cssText='left:'+bx+'px;top:'+by+'px;width:'+bw+'px;height:'+bh+'px';
     tag.style.left=(bx+bw+10)+'px';tag.style.top=(by+bh*.5)+'px';}
   function P(u,v){return [OX+u*D.w*S,OY+v*D.h*S];}
-  if(img.complete)layout();else img.addEventListener('load',layout);addEventListener('resize',layout);
+  /* first measure in the next frame, with every other start-up read, instead of forcing a layout mid-script */
+  if(img.complete)requestAnimationFrame(layout);else img.addEventListener('load',layout);addEventListener('resize',layout);
   /* each theme has its own photo, so the tower geometry follows the theme */
   function pickD(){var nd=document.documentElement.getAttribute('data-theme')==='light'?DD:DN;if(nd!==D){D=nd;act=[];layout();}}
   pickD();new MutationObserver(pickD).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -167,7 +186,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 if(location.hash==='#enquire'||location.hash==='#consultation-form')setTimeout(function(){goEnq(false);},300);
 
 /* ---------- Let's begin: night flight to Paris (canvas) ---------- */
-(function(){var cv=$('#enqBg'),sec=$('#enquire');if(!cv||!sec)return;var cx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(1.5,devicePixelRatio||1)*.7,vis=false,t0=performance.now(),last=0;
+lazyRun('#enquire',function(){var cv=$('#enqBg'),sec=$('#enquire');if(!cv||!sec)return;var cx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(1.5,devicePixelRatio||1)*.7,vis=false,t0=performance.now(),last=0;
   function R(a){var s=a;return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
   var r=R(4242),stars=[],lights=[],clouds=[];
   for(var i=0;i<170;i++)stars.push([r(),r(),r()*1.1+.25,r()*6.28]);
@@ -233,13 +252,13 @@ if(location.hash==='#enquire'||location.hash==='#consultation-form')setTimeout(f
     var vg=cx.createLinearGradient(0,0,0,H);vg.addColorStop(0,day?'rgba(238,242,252,.0)':'rgba(4,10,30,.0)');vg.addColorStop(1,day?'rgba(40,60,120,.12)':'rgba(4,10,30,.35)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
   }
   if(reduce){vis=true;f(performance.now());vis=false;}
-})();
+});
 
 /* ---------- theme switch ---------- */
 (function(){var root=document.documentElement,btn=$('#themeBtn'),saved=null;
   try{saved=localStorage.getItem('tc-theme');}catch(e){}
   var sys=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-  function apply(t){root.setAttribute('data-theme',t);btn.setAttribute('aria-pressed',String(t==='dark'));btn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');}
+  function apply(t){if(root.getAttribute('data-theme')!==t)root.setAttribute('data-theme',t);/* same value: skip, so start-up does not restyle the page or wake the night photo */btn.setAttribute('aria-pressed',String(t==='dark'));btn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');}
   apply(window.__THEME||'light'); /* every visit opens in light mode; the switch still works */
   btn.addEventListener('click',function(){var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
     try{localStorage.setItem('tc-theme',next);}catch(e){}
@@ -259,7 +278,7 @@ if(!reduce)setInterval(function(){cityEl.classList.add('out');setTimeout(functio
 if('IntersectionObserver' in window&&!reduce){
   var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,to=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',s=performance.now();
     (function step(n){var k=Math.min(1,(n-s)/1300);k=1-Math.pow(1-k,3);el.textContent=pre+Math.round(to*k).toLocaleString('en-IE')+suf;if(k<1)requestAnimationFrame(step);})(s);});},{threshold:.6});
-  $$('[data-count]').forEach(function(el){var r=el.getBoundingClientRect();if(r.top>innerHeight)co.observe(el);});
+  requestAnimationFrame(function(){$$('[data-count]').forEach(function(el){var r=el.getBoundingClientRect();if(r.top>innerHeight)co.observe(el);});});
 }
 
 /* ---------- how it works ---------- */
@@ -270,6 +289,15 @@ var HOW=[
  {t:'Student visa',w:'Months 4–6',ic:'i-pass',h:'Apply for your VLS-TS student visa',p:'With an offer letter, you apply for a long-stay student visa on France-Visas and give your biometrics at the visa centre. You also show proof of funds for your stay, which we help you prepare.',we:'France-Visas form, funds proof, appointment and file check',you:'Attend the visa centre appointment',time:'Apply as soon as you accept an offer'},
  {t:'Fly and settle',w:'August–September',ic:'i-plane',h:'Land, validate and settle in',p:'Within three months of arriving you validate your VLS-TS online. You also complete the CVEC student contribution and register for French health insurance.',we:'Housing, pre-departure briefing, bank and insurance help',you:'Validate your visa online and enrol at your institution',time:'Your first weeks in France'}
 ];
+if(AE){
+  HOW[1].p='As a UAE resident you apply through Campus France UAE on the Études en France platform, with your Emirates ID and passport. We choose programmes, write your statement of purpose and complete the file with you. For 2027–28, first-year public bachelor\u2019s files close on 15 January 2027 and master\u2019s files on 26 February 2027.';
+  HOW[1].you='Create your Études en France account and upload your Emirates ID, passport and documents';HOW[1].time='15 Jan or 26 Feb 2027, depending on your route';
+  HOW[2].t='Campus France meeting';HOW[2].h='Prepare for your Campus France UAE meeting';
+  HOW[2].p='Once you are admitted, Campus France UAE checks your file and meets you in person before your visa. We run mock interviews until you can explain your choices with confidence.';
+  HOW[2].you='Attend your in-person meeting with Campus France UAE';HOW[2].time='Allow 4–7 working days for the file check';
+  HOW[3].p='With your offer and Campus France clearance, you fill in the France-Visas form and submit your file at VFS Global in Abu Dhabi, where walk-ins are accepted for long-stay student visas. You also show proof of funds for your stay, which we help you prepare.';
+  HOW[3].we='France-Visas form, funds proof and file check';HOW[3].you='Submit your file at VFS Global Abu Dhabi';HOW[3].time='About 3–4 weeks; start at least 2 months before you fly';
+}
 var hs2=$('#howSteps'),bp=$('#howPanel'),hi=-1,seen={};
 hs2.innerHTML=HOW.map(function(s,i){return '<button type="button" class="bp-tab" role="tab" id="how-'+i+'" aria-controls="howPanel" aria-selected="false"><span class="n">0'+(i+1)+'</span>'+s.t+'</button>';}).join('');
 var htabs=$$('.bp-tab',hs2);
@@ -281,7 +309,8 @@ function setHow(i,anim){if(i===hi)return;hi=i;seen[i]=1;var s=HOW[i],nx=HOW[i+1]
    '<div class="bp-fields"><div><small>We handle</small><span>'+s.we+'</span></div><div><small>You do</small><span>'+s.you+'</span></div><div><small>Timing</small><span>'+s.time+'</span></div></div></div>'+
    '<div class="bp-stub"><small>Gate · '+s.w+'</small><span class="ic morph"><svg width="28" height="28"><use href="#'+s.ic+'"/></svg></span><span class="big">0'+(i+1)+'</span><span class="bp-code" aria-hidden="true"></span>'+(i===HOW.length-1?'<span class="stamp-ok" aria-hidden="true">Bienvenue</span>':'')+'</div>';
   if(anim&&!reduce){bp.classList.remove('enter');void bp.offsetWidth;bp.classList.add('enter');}
-  $('#bpPrev').disabled=i===0;$('#bpNext').disabled=i===HOW.length-1;}
+  $('#bpPrev').disabled=i===0;$('#bpNext').disabled=i===HOW.length-1;
+  if(hDots){hDots.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current');});hPrev.disabled=i===0;hNext.disabled=i===HOW.length-1;}}
 htabs.forEach(function(b,k){b.addEventListener('click',function(){setHow(k,true);});
   b.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?k+1:e.key==='ArrowLeft'?k-1:-1;if(n>=0&&n<HOW.length){e.preventDefault();setHow(n,true);htabs[n].focus();}});});
 $('#bpPrev').addEventListener('click',function(){if(hi>0)setHow(hi-1,true);});
@@ -289,6 +318,13 @@ $('#bpPrev').addEventListener('click',function(){if(hi>0)setHow(hi-1,true);});
   p.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();},{passive:true});
   p.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.3||Date.now()-st>700)return;
     if(dx<0&&hi<HOW.length-1)setHow(hi+1,true);else if(dx>0&&hi>0)setHow(hi-1,true);},{passive:true});})();$('#bpNext').addEventListener('click',function(){if(hi<HOW.length-1)setHow(hi+1,true);});
+/* phones (v78): the step tabs give way to dots and arrows under the boarding pass */
+var hDots=null,hPrev=null,hNext=null;
+(function(){var st=$('#how .bp-stage');if(!st)return;var w=document.createElement('div');w.className='bp-dots';w.setAttribute('role','group');w.setAttribute('aria-label','Steps');
+  w.innerHTML='<button type="button" class="ar" aria-label="Previous step"><svg width="20" height="20"><use href="#i-left"/></svg></button>'+HOW.map(function(s,k){return '<button type="button" class="d" aria-label="Step '+(k+1)+': '+esc(s.t)+'"></button>';}).join('')+'<button type="button" class="ar" aria-label="Next step"><svg width="20" height="20"><use href="#i-right"/></svg></button>';
+  st.parentNode.insertBefore(w,st.nextSibling);hDots=$$('.d',w);var ar=$$('.ar',w);hPrev=ar[0];hNext=ar[1];
+  hDots.forEach(function(d,k){d.addEventListener('click',function(){setHow(k,true);});});
+  hPrev.addEventListener('click',function(){if(hi>0)setHow(hi-1,true);});hNext.addEventListener('click',function(){if(hi<HOW.length-1)setHow(hi+1,true);});})();
 setHow(0,false);
 
 /* ---------- university finder ---------- */
@@ -329,8 +365,8 @@ var LBL={Paris:[-1,0],Reims:[1,0],Strasbourg:[0,1],Lille:[1,0],Lyon:[1,0],Grenob
 (function(){var ps=$$('#phases .phase'),cur=0,timer=null,touched=false,vis=false;
   ps.forEach(function(p){var bar=document.createElement('span');bar.className='ph-prog';p.appendChild(bar);});
   function set(k){cur=k;ps.forEach(function(p,i){var on=i===k;p.classList.toggle('on',on);$('.ph-tab',p).setAttribute('aria-expanded',String(on));var b=$('.ph-prog',p);b.style.transition='none';b.style.transform='scaleX(0)';
-    if(on&&!touched&&!reduce){requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.transition='transform 7s linear';b.style.transform='scaleX(1)';});});}});}
-  function loop(){clearInterval(timer);if(touched||reduce||!vis)return;timer=setInterval(function(){set((cur+1)%ps.length);},7000);}
+    if(on&&!touched&&!reduce&&!matchMedia('(max-width:700px)').matches){requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.transition='transform 7s linear';b.style.transform='scaleX(1)';});});}});}
+  function loop(){clearInterval(timer);if(touched||reduce||!vis||matchMedia('(max-width:700px)').matches)return;timer=setInterval(function(){set((cur+1)%ps.length);},7000);}
   ps.forEach(function(p,i){$('.ph-tab',p).addEventListener('click',function(){touched=true;clearInterval(timer);set(i);});
     p.addEventListener('pointerenter',function(){if(matchMedia('(hover:hover)').matches&&!p.classList.contains('on')){touched=true;clearInterval(timer);set(i);}});});
   set(0);
@@ -348,17 +384,17 @@ var TWR='<img class="twr" src="'+TURI+'" alt="">';
 function stamp(u){return u.r?'<span class="stamp"><span><small>QS 2027</small><b>#'+u.r.replace('=','')+'</b></span></span>':'<span class="stamp nr"><span><small>FRANCE</small><b>'+(u.t==='biz'?'B-SCHOOL':'ÉCOLE')+'</b></span></span>';}
 function front(u){return '<div class="pc-art"><span class="greet">Bonjour de</span><span class="city">'+u.c.split(/[ ,(]/)[0]+'</span>'+TWR+'</div>'+stamp(u)+'<span class="postmark" aria-hidden="true">'+AREAS[u.a].toUpperCase().slice(0,12)+'<br>· 2027 ·</span><div class="pc-txt"><h3>'+u.n+'</h3><p>'+KIND[u.t]+' · Founded '+u.fo.split(' ')[0]+'</p><div class="tags">'+u.k.slice(0,2).map(function(t){return '<span>'+t+'</span>';}).join('')+'</div></div>';}
 /* teaser fan */
-(function(){var pick=[0,1,7,8,23],pos=[[-14,-90,10,-24,-200,-4],[-6,-40,0,-12,-100,8],[0,0,0,0,0,0],[7,40,6,12,100,10],[14,90,12,24,200,-2]],fan=$('#utFan');
+var __fanInit=lazyRun('#universities',function(){var pick=[0,1,7,8,23],pos=[[-14,-90,10,-24,-200,-4],[-6,-40,0,-12,-100,8],[0,0,0,0,0,0],[7,40,6,12,100,10],[14,90,12,24,200,-2]],fan=$('#utFan');
   fan.innerHTML=pick.map(function(i,k){var u=UNIS[i],p=pos[k];return '<button type="button" class="pc-mini t-'+u.t+'" data-i="'+i+'" style="--r:'+p[0]+'deg;--x:'+(p[1]*.35)+'px;--y:'+p[2]+'px;--r2:'+p[3]+'deg;--x2:'+p[4]+'px;--y2:'+p[5]+'px;z-index:'+(k===2?6:5-Math.abs(k-2))+'" aria-label="Open '+u.n+' in the explorer"><span class="pc-f" style="position:absolute;inset:0">'+front(u)+'</span></button>';}).join('');
   /* v42: the explorer opens in its own browser tab (same page, #explore hash); falls back to the in-page view if tabs are blocked */
-  function tab(e,i){var th=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark',bg=th==='light'?'#EEF2FC':'#0B1B3F',h=SRC0.replace(/<head([^>]*)>/i,'<head$1><base href="'+String(document.baseURI).replace(/[#].*$/,'').replace(/"/g,'%22')+'"><link rel="icon" type="image/png" href="'+FAVI+'"><style>html.ux-solo,html.ux-solo body{background:'+bg+'!important}html.ux-solo body{visibility:hidden}html.ux-solo .ux{visibility:visible}<\/style>'),w=null;
+  function tab(e,i){var th=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark',bg=th==='light'?'#EEF2FC':'#0B1B3F',h=('<!doctype html>'+(typeof SRC0N==='string'?SRC0N:SRC0N.outerHTML)).replace(/<head([^>]*)>/i,'<head$1><base href="'+String(document.baseURI).replace(/[#].*$/,'').replace(/"/g,'%22')+'"><link rel="icon" type="image/png" href="'+FAVI+'"><style>html.ux-solo,html.ux-solo body{background:'+bg+'!important}html.ux-solo body{visibility:hidden}html.ux-solo .ux{visibility:visible}<\/style>'),w=null;
     /* blob URL first: a real address, so the browser shows the favicon and title (about:blank tabs never get a favicon) */
     try{var u=URL.createObjectURL(new Blob([h],{type:'text/html'}));w=window.open(u+'#tcx='+(i!=null?i:-1)+'.'+th,'_blank');if(w){setTimeout(function(){try{URL.revokeObjectURL(u);}catch(_){}},60000);return;}}catch(_){w=null;}
     try{w=window.open('','_blank');if(w){try{w.name='tcx:'+(i!=null?i:-1)+':'+th;}catch(_){}w.document.open();w.document.write(h);w.document.close();return;}}catch(_){}
     openUX(e,i);}
   $$('.pc-mini',fan).forEach(function(b){b.addEventListener('click',function(e){tab(e,+b.dataset.i);});});
   $('#utOpen').addEventListener('click',function(e){tab(e,null);});
-})();
+});
 /* explorer chrome */
 var ux=$('#ux'),lastFocus=null;
 function openUX(e,focusI){lastFocus=e.currentTarget;var r=e.currentTarget.getBoundingClientRect();ux.style.setProperty('--ox',(r.left+r.width/2)+'px');ux.style.setProperty('--oy',(r.top+r.height/2)+'px');
@@ -428,17 +464,18 @@ $$('.fcard.fr').forEach(function(c){c.insertAdjacentHTML('afterbegin','<span cla
 (function(){
   var ST=[
    {t:'Study',s:'Year 0',img:'sorb',h:'Study on a long-stay student visa',when:'Stage 1 · From arrival',p:'Validate your VLS-TS online within three months of arriving. You can work part-time from your first day in France.',f:['Online visa validation','964 work hours a year']},
-   {t:'Graduate',s:'After your master\'s',img:'stras',h:'Graduate and look for work',when:'Stage 2 · After graduation',p:'Master\'s-level graduates can get a residence permit to job-hunt or start a business. It lasts 12 months and cannot be renewed. Indian graduates get 2 years.',f:['12 months standard','2 years for Indian graduates']},
+   {t:'Graduate',s:'After your master\'s',img:'stras',h:'Graduate and look for work',when:'Stage 2 · After graduation',p:'Master\'s-level graduates can get a residence permit to job-hunt or start a business. It lasts 12 months and cannot be renewed. '+(AE?'Graduates with an Indian passport get 2 years.':'Indian graduates get 2 years.'),f:['12 months standard',AE?'2 years with an Indian passport':'2 years for Indian graduates']},
    {t:'Work',s:'Once hired',img:'bord',h:'Switch to a work permit',when:'Stage 3 · Your first job',p:'Change status with a job related to your studies that meets the salary threshold. Higher-skilled roles open the multi-year Talent permits and the EU Blue Card.',f:['Talent – qualified employee','EU Blue Card']},
    {t:'Settle',s:'After 5 years',img:'paris',h:'Get a 10-year resident card',when:'Stage 4 · Long-term residence',p:'After five years of legal residence, you can apply for a 10-year resident card. You need B1 French and must pass the civic exam.',f:['B1 French','Civic exam']},
    {t:'Citizen',s:'2-year fast track',img:'night',h:'Become a French citizen',when:'Stage 5 · Citizenship',p:'If you earned a French higher-education diploma after at least two years of study in France, you can apply after just 2 years of residence. You need B2 French and must pass the civic exam (32 out of 40).',f:['2-year residence route','B2 French']}];window.__TCST=ST;
+  lazyRun('#pathway',function(){
   var DEST=['Études','Diplôme','Travail','Résidence','Citoyen'],WHEN=['AN 0','+1–2 ANS','EMBAUCHE','+5 ANS','+2 ANS*'],TC=['#2457C5','#13693D','#CE1126','#B07A00','#7A2FD0'],STW=['ADMIS','DIPLÔMÉ','EMBAUCHÉ','RÉSIDENT','CITOYEN'],GL='abcdefghijklmnopqrstuvwxyz';
   var tabs=$('#sbRows'),book=$('#pbBook'),leaf=$('#pbLeaf'),cur=-1,pend=null,photo=$('#pbPhoto');
   /* one decoded <img> per stage, all created up front so a page turn never waits for an image.
      loading=lazy: the five photos (~600 KB) download together as the pathway section nears the
      viewport instead of competing with the hero image during the first load. The image goes into
      the page before it gets its src: browsers load a detached image straight away, lazy or not. */
-  var cs=getComputedStyle(document.documentElement),IM=ST.map(function(s,i){var v=cs.getPropertyValue('--ph-'+s.img).trim(),m=v.match(/url\(["']?(.*?)["']?\)$/),im=new Image();im.alt=({sorb:'Place de la Sorbonne in Paris, home of Sorbonne University',stras:'Palais Universitaire, University of Strasbourg',bord:'Place de la Bourse in Bordeaux, France',paris:'Paris rooftops and the Eiffel Tower from Montparnasse',night:'The Eiffel Tower lit up over Paris at night'})[s.img]||'';im.decoding='sync';im.loading='lazy';photo.insertBefore(im,photo.firstChild);if(m)im.src=m[1].replace(/(\.webp)$/,'-960$1');
+  var IM=ST.map(function(s,i){var v='url(img/ph-'+s.img+'.webp)'/* same as the --ph-* variables in the CSS */,m=v.match(/url\(["']?(.*?)["']?\)$/),im=new Image();im.alt=({sorb:'Place de la Sorbonne in Paris, home of Sorbonne University',stras:'Palais Universitaire, University of Strasbourg',bord:'Place de la Bourse in Bordeaux, France',paris:'Paris rooftops and the Eiffel Tower from Montparnasse',night:'The Eiffel Tower lit up over Paris at night'})[s.img]||'';im.decoding='sync';im.loading='lazy';photo.insertBefore(im,photo.firstChild);if(m)im.src=m[1].replace(/(\.webp)$/,'-960$1');
     /* swap the full-size photo for a light copy sized to the page, so turns repaint fast */
     function shrink(){try{var W=Math.min(960,im.naturalWidth),H=Math.round(im.naturalHeight*W/im.naturalWidth),c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);
       c.toBlob(function(b){if(!b)return;var u=URL.createObjectURL(b),t=new Image();t.onload=function(){(t.decode?t.decode():Promise.resolve()).then(function(){im.src=u;});};t.src=u;},'image/jpeg',.86);}catch(e){}}
@@ -452,7 +489,7 @@ $$('.fcard.fr').forEach(function(c){c.insertAdjacentHTML('afterbegin','<span cla
   function fill(i){var s=ST[i];
     $('#pbNum').textContent='0'+(i+1);$('#pbDest').textContent=DEST[i];$('#pbWhen').textContent=WHEN[i];$('#pbStep').textContent='ÉTAPE 0'+(i+1)+' / 05';
     $('#pbSt').textContent=i===ST.length-1?'ARRIVÉE':'EMBARQUEMENT';
-    var st=$('#pbStamp');st.style.setProperty('--sc',TC[i]);$('#pbStampT').textContent=STW[i];if(!reduce){st.classList.remove('thud');void st.offsetWidth;st.classList.add('thud');}
+    var st=$('#pbStamp');st.style.setProperty('--sc',TC[i]);$('#pbStampT').textContent=STW[i];if(!reduce){if(st.classList.contains('thud')){st.classList.remove('thud');void st.offsetWidth;}st.classList.add('thud');}
     $('#pbMrz').textContent=mrz(i);
     IM.forEach(function(im,k){im.classList.toggle('in',k===i);});
     $('#sbGate').textContent='PORTE 0'+(i+1);$('#sbWhen').textContent=s.when;title(s.h);$('#sbP').textContent=s.p;
@@ -500,10 +537,11 @@ $$('.fcard.fr').forEach(function(c){c.insertAdjacentHTML('afterbegin','<span cla
     book.style.setProperty('--ry',(dx*5).toFixed(2)+'deg');book.style.setProperty('--rx',(-dy*4).toFixed(2)+'deg');book.style.setProperty('--hx',(50+dx*100).toFixed(0)+'%');});});
     book.addEventListener('pointerleave',function(){book.style.setProperty('--rx','0deg');book.style.setProperty('--ry','0deg');});}
   var ck=$('#sbClock');function tick(){try{ck.textContent=new Date().toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'});}catch(e){}}if(ck){tick();setInterval(tick,20000);}
+  });
 })();
 
 /* ---------- family: CDG baggage carousel ---------- */
-(function(){var sec=$('#family'),slots=$('#lcSlots');if(!sec||!slots)return;
+lazyRun('#family',function(){var sec=$('#family'),slots=$('#lcSlots');if(!sec||!slots)return;
   var S=[
    {dir:'Talent permit',note:'Standard student visas do not include an automatic accompanying-dependant visa at initial entry, so your family visits on short-stay Schengen visas at first.',p:[
      ['yes','You','Student visa (VLS-TS), with up to 964 hours of work a year.'],
@@ -545,7 +583,7 @@ $$('.fcard.fr').forEach(function(c){c.insertAdjacentHTML('afterbegin','<span cla
     function go(){if(fired)return;fired=true;SL[0].className='lc-slot s0 yes pop';}
     if('IntersectionObserver' in window&&!reduce)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect();}},{threshold:.35}).observe(belt);else go();
     new IntersectionObserver(function(e){sec.classList.toggle('lc-off',!e[0].isIntersecting);}).observe(sec);},0);
-})();
+},1);
 
 /* ---------- stories: review wheel ---------- */
 /* Real Google reviews of Tutee Connect, Virugambakkam, Chennai, copied word for word from the Google Maps listing on
@@ -646,9 +684,11 @@ var TC_REVIEWS={
   function load(){if(loaded)return;loaded=true;
     /* the reviews are part of the page (TC_REVIEWS above), so no request is made */
     var d=window.TC_REVIEWS||TC_REVIEWS;if(d&&d.place&&/^https:\/\//.test(d.place.reviewsUri||''))MAPS=d.place.reviewsUri;if(!d||!d.ok)return fallback();render(d);}
+  /* same output as toLocaleString('en-IN') for whole numbers (1,23,456) without loading the Intl locale data at start-up */
+  function inNum(v){var t=String(Math.round(v)),l=t.slice(-3),h=t.slice(0,-3);return (h?h.replace(/\B(?=(\d{2})+(?!\d))/g,',')+',':'')+l;}
   function render(d){var p=d.place||{},R=(d.reviews||[]).filter(function(r){return r&&r.text;}).slice(0,5),n=R.length;
     var head='';
-    if(typeof p.rating==='number'&&p.userRatingCount)head='<div class="gr-score"><b>'+p.rating.toFixed(1)+'</b><span class="gr-st" role="img" aria-label="Rated '+p.rating.toFixed(1)+' out of 5 on Google">'+stars(p.rating)+'</span><span class="gr-ct">'+p.userRatingCount.toLocaleString('en-IN')+' Google review'+(p.userRatingCount===1?'':'s')+(d.asOf?' <small class="gr-asof">('+esc(d.asOf)+')</small>':'')+'</span></div>';
+    if(typeof p.rating==='number'&&p.userRatingCount)head='<div class="gr-score"><b>'+p.rating.toFixed(1)+'</b><span class="gr-st" role="img" aria-label="Rated '+p.rating.toFixed(1)+' out of 5 on Google">'+stars(p.rating)+'</span><span class="gr-ct">'+inNum(p.userRatingCount)+' Google review'+(p.userRatingCount===1?'':'s')+(d.asOf?' <small class="gr-asof">('+esc(d.asOf)+')</small>':'')+'</span></div>';
     sum.innerHTML=head+'<p class="gr-line">'+(n?'Sorted by relevance · Reviews from ':'Reviews on ')+GM+'</p><a class="gr-all" href="'+(url(p.reviewsUri)||MAPS)+'" target="_blank" rel="noopener noreferrer">Read all reviews on Google Maps <span aria-hidden="true">↗</span></a>';
     if(!n){fallback();return;}
     wrap.hidden=false;enqCard(R,p);wheel(R);}
@@ -657,7 +697,8 @@ var TC_REVIEWS={
     ring.innerHTML=R.map(function(r,i){var ini=(r.author||'G').trim().charAt(0).toUpperCase();return '<button type="button" class="w-item" role="option" data-i="'+i+'" aria-label="Review by '+esc(r.author)+'" aria-selected="false">'+esc(ini)+'</button>';}).join('');
     var items=$$('.w-item',ring);$('#wheelOf').textContent='of '+n;
     function base(){return innerWidth<=860?90:0;}
-    function draw(){var rad=wh.offsetWidth/2-40;items.forEach(function(it,i){var ang=(i*360/n)+rot+base();it.style.transform='rotate('+ang+'deg) translate('+rad+'px) rotate('+(-ang)+'deg)'+(i===cur?' scale(1.25)':'');});}
+    var first=true;
+    function draw(){if(first)return;var rad=wh.offsetWidth/2-40;items.forEach(function(it,i){var ang=(i*360/n)+rot+base();it.style.transform='rotate('+ang+'deg) translate('+rad+'px) rotate('+(-ang)+'deg)'+(i===cur?' scale(1.25)':'');});}
     function when(r){var s=r.relative||'';if(!s&&r.publishTime){try{s=new Date(r.publishTime).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch(_){}}
       if(r.visitDate&&r.visitDate.year){var M=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];s+=(s?' · ':'')+'Visited '+(M[r.visitDate.month]||'')+(r.visitDate.month?' ':'')+r.visitDate.year;}
       return s;}
@@ -674,14 +715,17 @@ var TC_REVIEWS={
       var qq=$('.gr-q',q),mb=$('.gr-more',q);qq.classList.add('gr-clamp');
       requestAnimationFrame(function(){if(qq.scrollHeight>qq.clientHeight+2)mb.hidden=false;});
       mb.addEventListener('click',function(){var open=mb.getAttribute('aria-expanded')==='true';qq.classList.toggle('gr-clamp',open);mb.setAttribute('aria-expanded',String(!open));mb.textContent=open?'Read more':'Show less';stop();});
-      if(!reduce){q.classList.remove('enter');void q.offsetWidth;q.classList.add('enter');}}
+      if(!reduce){if(q.classList.contains('enter')){q.classList.remove('enter');void q.offsetWidth;}q.classList.add('enter');}}
     /* hub portrait: the reviewer's Google photo (or a silhouette) irises in */
     var FC=[['#2B4FB8','#0A1A55'],['#9B1B30','#4A0A18'],['#E8792B','#9B3A12'],['#C9962E','#6E4A0E'],['#0F8A8A','#08414A']],fbox=$('#whFace'),SIL='<svg class="wh-sil" viewBox="0 0 100 100"><defs><linearGradient id="whS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E4" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6E4" stop-opacity=".55"/></linearGradient></defs><circle cx="50" cy="37" r="19" fill="url(#whS)"/><path d="M10 104c2-25 19-39 40-39s38 14 40 39z" fill="url(#whS)"/></svg>';
     function face(r,i,dir){if(!fbox)return;var c=FC[i%FC.length],el=document.createElement('div');el.className='wh-p';el.style.setProperty('--r',(dir>0?-18:18)+'deg');
       el.style.background='radial-gradient(120% 90% at 30% 20%,'+c[0]+','+c[1]+')';
       var ph=url(r.photoUri);el.innerHTML=ph?'<img src="'+ph+'" alt="" referrerpolicy="no-referrer">':SIL;
       $$('.wh-p',fbox).forEach(function(o){o.classList.remove('in');o.classList.add('out');setTimeout(function(){o.remove();},900);});
-      fbox.appendChild(el);if(reduce){el.classList.add('in');return;}void el.offsetWidth;requestAnimationFrame(function(){el.classList.add('in');});}
+      fbox.appendChild(el);if(reduce){el.classList.add('in');return;}
+      /* first portrait: two frames instead of a forced reflow, so start-up does not lay the page out an extra time */
+      if(first){requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('in');});});return;}
+      void el.offsetWidth;requestAnimationFrame(function(){el.classList.add('in');});}
     function stop(){touched=true;clearInterval(auto);}
     function user(i){stop();q.setAttribute('aria-live','polite');set(i);}
     (wh.parentNode||wh).addEventListener('focusin',function(e){try{if(!e.target.matches(':focus-visible'))return;}catch(_){}stop();});
@@ -694,27 +738,29 @@ var TC_REVIEWS={
       wh.addEventListener('pointermove',function(e){if(sa===null)return;var r=wh.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2),d=(a-sa)*180/Math.PI;if(d>180)d-=360;if(d<-180)d+=360;if(Math.abs(d)>360/n*.8){sa=a;user(cur+(d>0?-1:1));}});
       wh.addEventListener('pointerup',function(){sa=null;});wh.addEventListener('pointercancel',function(){sa=null;});}
     window.addEventListener('resize',draw);
-    set(0);
+    set(0);requestAnimationFrame(function(){first=false;draw();});
     if(n>1&&!reduce&&'IntersectionObserver' in window)new IntersectionObserver(function(e){clearInterval(auto);if(e[0].isIntersecting&&!touched)auto=setInterval(function(){q.setAttribute('aria-live','off');set(cur+1);},6000);}).observe(wh);}
   /* one request per visit, made as the section comes near the screen */
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting;})){io.disconnect();load();}},{rootMargin:'800px 0px'});io.observe(sec);var eq=$('#enquire');if(eq)io.observe(eq);}else load();
+  /* the reviews are static now, so they render straight away: waiting until the section was near made it grow by
+     ~750px mid-scroll, which pushed #faq / #enquire down after an anchor jump or a fast scroll */
+  load();
   window.__grRender=render;window.__grFallback=fallback;
 })();
 
 /* ---------- FAQ ---------- */
 var FAQ=[
  ['Applying','What do I need to apply to study in France?',['You need a valid passport, academic transcripts, proof of language ability (IELTS, TOEFL or PTE for English-taught programmes; DELF, DALF or TCF for French-taught ones), a statement of purpose, a CV and proof of funds. Some master\'s and MBA programmes also ask for GMAT or GRE scores or work experience.']],
- ['Applying','How does Campus France and Études en France work?',['Students in 75 countries, including India and the UAE, apply through the Campus France Études en France platform. You build one online file, apply to programmes and attend a Campus France interview.']],
+ ['Applying','How does Campus France and Études en France work?',[AE?'As a UAE resident you apply through Campus France UAE on the Études en France platform, with your Emirates ID and passport. You build one online file and apply to programmes; once admitted, you complete the pre-consular step and meet Campus France UAE in person before your visa.':'Students in 75 countries, including India and the UAE, apply through the Campus France Études en France platform. You build one online file, apply to programmes and attend a Campus France interview.']],
  ['Applying','Do I need to speak French?',['Not to study on an English-taught programme, and the student visa has no French test. French makes daily life, internships and job hunting much easier, and later steps need it: B1 for the 10-year resident card and B2 for citizenship. We run French prep alongside your application.']],
- ['Applying','When should I start, and when are the intakes?',['Most programmes start in September, and some offer a January intake. Deadlines depend on your programme route: Campus France India lists 15 January 2027 as the registration deadline for applicable DAP and Hors DAP routes, while non-connected institutions set their own calendars. Start early so we verify your exact route and cutoff.'],1],
+ ['Applying','When should I start, and when are the intakes?',['Most programmes start in September, and some offer a January intake. '+(AE?'Campus France UAE lists 15 January 2027 as the deadline for first-year bachelor\u2019s at public universities (DAP) and 26 February 2027 for master\u2019s and most other routes. Start early so we confirm your exact route and cutoff.':'Deadlines depend on your programme route: Campus France India lists 15 January 2027 as the registration deadline for applicable DAP and Hors DAP routes, while non-connected institutions set their own calendars. Start early so we verify your exact route and cutoff.')],1],
  ['Visa','Do I need to show proof of funds for the visa?',['Yes. You must show enough funds for each month of your stay. A scholarship, a sponsor or an education loan can count towards this, and we help you prepare the documents.'],1],
  ['Visa','What happens after I land in France?',['Within three months you validate your VLS-TS visa online. You also complete the CVEC student contribution and register for French health insurance on the ameli student portal.']],
-  ['Funding','Can I get scholarships or an education loan?',['Yes. The Eiffel Excellence scholarship pays a monthly allowance for master\'s and PhD students. For 2027, your French institution must nominate you by 6 January 2027, so start early. We also help with Charpak scholarships for Indian students, school scholarships, and collateral or non-collateral loans through our banking partners.'],1],
+  ['Funding','Can I get scholarships or an education loan?',['Yes. The Eiffel Excellence scholarship pays a monthly allowance for master\'s and PhD students. For 2027, your French institution must nominate you by 6 January 2027, so start early. '+(AE?'Eiffel scholars in the UAE also skip the Campus France and visa processing fees. We also help with school scholarships and compare loans from international lenders and, for eligible Indian students, our Indian banking partners.':'We also help with Charpak scholarships for Indian students, school scholarships, and collateral or non-collateral loans through our banking partners.')],1],
  ['Funding','How much does it cost to study in France?',['Tuition and living costs in France depend on whether you choose a public university or a Grande École, your programme, city, and accommodation type. Because official fees and proof-of-funds rules vary by institution and intake, we verify current official university and Campus France figures alongside your scholarship and loan eligibility during your France profile review.'],1],
  ['Funding','Can I get housing aid (APL)?',['Since 1 July 2026, non-EU students can claim APL housing aid only if they hold a CROUS or regional grant, have a job, or are on an apprenticeship. Don\'t count on it in your plans, and we\'ll check whether you qualify once you arrive.']],
  ['Funding','Can I work while I study?',['Yes. Your student visa lets you work up to 964 hours a year, about 20 hours a week, and you are paid at least the French minimum wage. Internships that are part of your programme do not count towards this limit.']],
- ['After graduation','How long can I stay after I graduate?',['Graduates with a French master\'s-level degree can get a residence permit to look for work or start a business. It lasts 12 months and cannot be renewed. Indian graduates get 2 years.','To switch to a work permit, you need a job related to your studies that meets the minimum salary threshold. Higher-skilled jobs can lead to a multi-year Talent permit or the EU Blue Card.']],
- ['After graduation','Is there a visa to come back after I leave?',['Yes. Indian students with a master\'s degree who studied in France for at least one semester can get a 5-year short-stay Schengen visa for visits. It does not allow work.']],
+ ['After graduation','How long can I stay after I graduate?',['Graduates with a French master\'s-level degree can get a residence permit to look for work or start a business. It lasts 12 months and cannot be renewed. '+(AE?'Graduates with an Indian passport get 2 years.':'Indian graduates get 2 years.'),'To switch to a work permit, you need a job related to your studies that meets the minimum salary threshold. Higher-skilled jobs can lead to a multi-year Talent permit or the EU Blue Card.']],
+ ['After graduation','Is there a visa to come back after I leave?',[AE?'UAE nationals can visit France for short stays without a Schengen visa. With an Indian passport, a French master\'s and at least one semester in France, you can get a 5-year short-stay Schengen visa for visits. Neither allows work.':'Yes. Indian students with a master\'s degree who studied in France for at least one semester can get a 5-year short-stay Schengen visa for visits. It does not allow work.']],
  ['After graduation','Can I get permanent residence or citizenship?',['After five years of legal residence you can apply for a 10-year resident card, with B1 French and a civic exam. If you earned a French higher-education diploma after at least two years of study in France, you can apply for citizenship after just 2 years of residence, with B2 French and the civic exam.']],
  ['Life in France','Can my family come with me?',['Standard student visas do not include an automatic accompanying-dependant visa at initial entry. However, French government rules list qualifying student residence permits under ordinary family reunification (regroupement familial) after meeting residency-duration, income, and housing conditions—while transitioning to a Talent residence permit later provides a separate accompanying-family route. We help you map the realistic timeline for your household from day one.']],
  ['Life in France','Do you help with accommodation?',['Yes. We help you find student housing near campus, including CROUS residences and private halls. We also help you get a rental guarantor, for example through the government-backed Visale scheme, and run a pre-departure briefing on arrival formalities.']]
@@ -753,7 +799,8 @@ $('#chClear').addEventListener('click',greet);
 /* the mouse wheel over the chat scrolls the page, not the chat (new replies still scroll the chat into view) */
 $$('#faq .chat-log,#faq .fq-sugg-box,#faq .fq-sugg').forEach(function(el){el.addEventListener('wheel',function(e){if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();e.stopPropagation();
   var dy=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);window.scrollTo({top:window.pageYOffset+dy,left:0,behavior:'instant'});},{passive:false});});
-greet();
+/* topics, suggestions and the phone accordion now; the chat's greeting when the FAQ is near (it measures the chat) */
+drawSugg();lazyRun('#faq',function(){if(!log.children.length)greet();});
 (function(){var bg=$('#faqBg'),s='',sd=9;function r(){sd=(sd*16807)%2147483647;return sd/2147483647;}var G=['?','?','✦','?','!','?','✦','?'];
   for(var i=0;i<16;i++){s+='<span class="fq-glyph" style="left:'+(r()*100).toFixed(1)+'%;font-size:'+(28+r()*70).toFixed(0)+'px;--t:'+(14+r()*14).toFixed(1)+'s;--dl:-'+(r()*24).toFixed(1)+'s;--r0:'+((r()-.5)*40).toFixed(0)+'deg;--r1:'+((r()-.5)*120).toFixed(0)+'deg;--o:'+(.06+r()*.12).toFixed(2)+'">'+G[i%G.length]+'</span>';}
   bg.insertAdjacentHTML('beforeend',s);})();
@@ -763,6 +810,7 @@ greet();
 (function(){
   /* explorer realistic tower */
   $('#uxTower').innerHTML=buildTower('x',{sp:1}).markup;
+  lazyRun('#afford',function(){
   /* pathway stars */
   var s='',sd=21;function r(){sd=(sd*16807)%2147483647;return sd/2147483647;}
   /* funding: interactive tricolour dot field */
@@ -794,6 +842,7 @@ greet();
   window.addEventListener('resize',size);size();
   if(reduce){vis=true;mx=W/2;my=H/2;tx=mx;ty=my;frame(0);vis=false;}
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){size();run();}},{threshold:0}).observe(sec);
+  });
 })();
 
 
@@ -807,7 +856,7 @@ if(reduce)$$('svg.silk').forEach(function(sv){try{sv.pauseAnimations();sv.setCur
   for(var k=0;k<12;k++)s+='<i style="left:'+(r()*100).toFixed(1)+'%;font-size:'+(40+r()*90).toFixed(0)+'px;--t:'+(16+r()*14).toFixed(1)+'s;--dl:-'+(r()*26).toFixed(1)+'s;--r0:'+((r()-.5)*30).toFixed(0)+'deg;--r1:'+((r()-.5)*90).toFixed(0)+'deg;--o:'+(.05+r()*.1).toFixed(2)+'">'+(k%3===2?'★':'“')+'</i>';
   $('#stQ').innerHTML=s;})();
 /* ---------- v29: pathway floating documents ---------- */
-(function(){var box=$('#sbDocs'),sec=$('#pathway');if(!box)return;
+lazyRun('#pathway',function(){var box=$('#sbDocs'),sec=$('#pathway');if(!box)return;
   var G='#FBCB5C',N='#14286E',R='#CE1126',C='#F5EEDC';
   function stamp(t,c){return '<g class="stp"><circle cx="0" cy="0" r="34" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="0" cy="0" r="27" fill="none" stroke="'+c+'" stroke-width="1.2"/><text x="0" y="4" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="'+c+'" letter-spacing="1">'+t+'</text></g>';}
   var T={
@@ -830,10 +879,10 @@ if(reduce)$$('svg.silk').forEach(function(sv){try{sv.pauseAnimations();sv.setCur
   stampFor(0);
   var pend=false,mx=0,my=0;if(!reduce&&matchMedia('(pointer:fine)').matches){sec.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;var r=sec.getBoundingClientRect(),dx=(mx-r.left)/r.width-.5,dy=(my-r.top)/r.height-.5;box.style.transform='translate('+(dx*-30).toFixed(1)+'px,'+(dy*-20).toFixed(1)+'px)';});});sec.addEventListener('pointerleave',function(){box.style.transform='';});}
   new IntersectionObserver(function(e){sec.classList.toggle('sb-off',!e[0].isIntersecting);}).observe(sec);
-})();
+});
 
 /* ---------- journey rail ---------- */
-(function(){var S=[['home','Welcome'],['why','Why France'],['how','How it works'],['services','What we do'],['universities','Universities'],['afford','Funding'],['partners','Loan partners'],['pathway','Pathway'],['family','Family'],['stories','Stories'],['faq','FAQ'],['enquire','Consultation']];
+(function(){var S=[['home','Welcome'],['why','Why France'],['how','How it works'],['services','What we do'],['universities','Universities'],['partners','Loan partners'],['afford','Funding'],['pathway','Pathway'],['family','Family'],['stories','Stories'],['faq','FAQ'],['enquire','Consultation']];
   var dots=$('#jrDots'),fill=$('#jrFill'),plane=$('#jrPlane'),pct=$('#jrPct'),last=-1,lastY=0;
   dots.innerHTML=S.map(function(s){return '<li data-id="'+s[0]+'"><a href="#'+s[0]+'" aria-label="'+s[1]+'"><span>'+s[1]+'</span></a></li>';}).join('');
   var lis=$$('li',dots);
@@ -845,7 +894,9 @@ if(reduce)$$('svg.silk').forEach(function(sv){try{sv.pauseAnimations();sv.setCur
     lis.forEach(function(li,k){li.classList.toggle('on',k===on);li.classList.toggle('past',k<on);});
     if(on!==last){last=on;plane.classList.remove('fly');void plane.offsetWidth;plane.classList.add('fly');}
     var svg=$('svg',plane);if(mob)svg.style.transform='rotate('+(scrollY<lastY?-90:90)+'deg)';else svg.style.transform='rotate('+(scrollY<lastY?0:180)+'deg)';lastY=scrollY;}
-  pos();upd();window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',function(){pos();upd();});setTimeout(function(){pos();upd();},1500);
+  var rq=0;function updF(){if(!rq)rq=requestAnimationFrame(function(){rq=0;upd();});}
+  requestAnimationFrame(function(){pos();upd();});window.addEventListener('scroll',updF,{passive:true});
+  if(window.ResizeObserver){var rr=0;new ResizeObserver(function(){if(!rr)rr=requestAnimationFrame(function(){rr=0;pos();upd();});}).observe($('main'));}window.addEventListener('resize',function(){pos();upd();});setTimeout(function(){pos();upd();},1500);
 })();
 
 
@@ -898,7 +949,7 @@ Picker.prototype.set=function(v,user){this.v=v;this.render();if(this.o.onChange)
 /* phone country code */
 var CC=[['India','+91'],['UAE','+971'],['Sri Lanka','+94'],['Nepal','+977'],['Bangladesh','+880'],['Qatar','+974'],['Saudi Arabia','+966'],['Oman','+968'],['Singapore','+65'],['France','+33'],['UK','+44'],['USA / Canada','+1']];
 var ccTouched=false;
-var ccPick=new Picker($('#ccPick'),{label:'Country code',ph:'Search country or code',value:'+91',items:CC.map(function(c){return {value:c[1],label:c[0],right:c[1],flag:c[0],search:c[0]+' '+c[1]};}),btnLabel:function(it){return it.value;},
+var ccPick=new Picker($('#ccPick'),{label:'Country code',ph:'Search country or code',value:AE?'+971':'+91',items:CC.map(function(c){return {value:c[1],label:c[0],right:c[1],flag:c[0],search:c[0]+' '+c[1]};}),btnLabel:function(it){return it.value;},
   onChange:function(v,user){$('#f-cc').value=v;if(user)ccTouched=true;}});
 
 /* ---------- journey map ---------- */
@@ -908,6 +959,7 @@ $('#jParis').setAttribute('transform','translate('+PARIS[0]+' '+PARIS[1]+')');
 var TZMAP={'Asia/Kolkata':'New Delhi','Asia/Calcutta':'New Delhi','Asia/Dubai':'Dubai','Asia/Colombo':'Colombo','Asia/Kathmandu':'Kathmandu','Asia/Katmandu':'Kathmandu','Asia/Dhaka':'Dhaka','Asia/Qatar':'Doha','Asia/Riyadh':'Riyadh','Asia/Muscat':'Muscat','Asia/Singapore':'Singapore'};
 var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
 var start=TZMAP[tz]||'New Delhi',detected=!!TZMAP[tz],curK=null;
+if(AE){start=/^(Dubai|Abu Dhabi)$/.test(TZMAP[tz]||'')?TZMAP[tz]:'Dubai';detected=false;}
 function tzOff(zone){try{var d=new Date(),p=new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(d),o={};p.forEach(function(x){o[x.type]=x.value;});return (Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute)-Math.floor(d.getTime()/60000)*60000)/60000;}catch(e){return null;}}
 var arc=$('#jArc'),glow=$('#jArcGlow'),plane=$('#jPlane'),anim=null;
 var mapVis=false,flyFn=null;if('IntersectionObserver' in window)new IntersectionObserver(function(e){mapVis=e[0].isIntersecting;if(mapVis&&flyFn&&!anim)anim=requestAnimationFrame(flyFn);},{rootMargin:'80px'}).observe($('#jMap'));else mapVis=true;
@@ -927,7 +979,7 @@ function setOrigin(k,first){if(k===curK&&!first)return;curK=k;var o=ORI[k],p=DM.
   $('#jHrs').textContent='~'+Math.round(o.km/800+.6)+' h';
   var a=tzOff(o.tz),b=tzOff('Europe/Paris');
   if(a!==null&&b!==null){var diff=a-b,h=Math.floor(Math.abs(diff)/60),m=Math.abs(diff)%60;$('#jTz').textContent=diff===0?'Same time':(h+' h'+(m?' '+m+' min':''));$('#jTzLab').textContent=diff>0?'Paris is behind you':diff<0?'Paris is ahead of you':'as Paris';}
-  $('#jFee').innerHTML=(first&&detected?'We guessed your location from your time zone. ':first?'We couldn\'t detect your location, so we\'re showing India. ':'')+(FEES[o.country]||'You apply through Campus France or directly to your institution, depending on your country.');
+  $('#jFee').innerHTML=(first&&detected?'We guessed your location from your time zone. ':first&&!AE?'We couldn\'t detect your location, so we\'re showing India. ':'')+(FEES[o.country]||'You apply through Campus France or directly to your institution, depending on your country.');
   if(!ccTouched)ccPick.set(o.cc,false);
   var L=arc.getTotalLength();
   /* perf: sample the route once; the per-frame lookups were the page's biggest script cost */
@@ -942,7 +994,7 @@ function setOrigin(k,first){if(k===curK&&!first)return;curK=k;var o=ORI[k],p=DM.
     var ang=Math.atan2(q2.y-q1.y,q2.x-q1.x)*180/Math.PI;plane.setAttribute('transform','translate('+q1.x.toFixed(1)+' '+q1.y.toFixed(1)+') rotate('+ang.toFixed(1)+')');plane.style.opacity=k2>1?0:1;
     anim=requestAnimationFrame(fly);};anim=requestAnimationFrame(flyFn);
 }
-setOrigin(start,true);
+lazyRun('#enquire',function(){setOrigin(start,true);});
 
 /* ---------- footer word glow ---------- */
 (function(){var fw=$('#fWord');if(!fw)return;
@@ -960,7 +1012,7 @@ setOrigin(start,true);
       /* the bottom only needs to clear the overlap; the next section adds a short lead-in on top of the fade */
       if(nx&&nx.id!=='home')e.style.paddingBottom=(seam+8)+'px';
       if(e.id!=='home'){e.classList.add('seam');e.style.paddingTop=(seam+Math.min(pads[i][0],lead))+'px';e.style.scrollMarginTop=(-seam)+'px';}});}
-  apply();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(apply,200);});
+  requestAnimationFrame(apply);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(apply,200);});
 })();
 /* ---------- form ---------- */
 var form=$('#enq');
@@ -1015,11 +1067,11 @@ if($('#slChips'))$('#slChips').addEventListener('click',function(e){var b=e.targ
 addEventListener('storage',function(e){if(e.key===SL_KEY)drawShortlist();});addEventListener('focus',drawShortlist);drawShortlist();
 function showDone(d,animate){var first=esc(String(d.name||'').trim().split(/\s+/)[0]||'');
   var when=d.call_time&&!/^any/i.test(d.call_time)?' in the '+esc(d.call_time.replace(/\s*\(.*\)/,'').toLowerCase()):'';
-  $('#consultation-form').innerHTML='<div class="done'+(animate?'':' still')+'" tabindex="-1"><div class="tick morph"><svg width="32" height="32"><use href="#i-check"/></svg></div><h3>Merci'+(first?', '+first:'')+'!</h3><p class="sub" style="margin-top:8px">'+(d.preview?'This is a preview, so nothing was sent. On the live site, ':'')+'A France advisor will contact you'+when+(d.preview?'.':' within one working day.')+' Want an answer sooner?</p>'+(d.preview?'':'<p class="cb-pref">Best time for your call? <a href="https://wa.me/917358364959?text='+encodeURIComponent('Hi Tutee Connect, best time to call me about my France profile review: morning.')+'" target="_blank" rel="noopener noreferrer">Morning</a> · <a href="https://wa.me/917358364959?text='+encodeURIComponent('Hi Tutee Connect, best time to call me about my France profile review: afternoon.')+'" target="_blank" rel="noopener noreferrer">Afternoon</a> · <a href="https://wa.me/917358364959?text='+encodeURIComponent('Hi Tutee Connect, best time to call me about my France profile review: evening.')+'" target="_blank" rel="noopener noreferrer">Evening</a></p>')+'<div class="done-acts"><a class="btn btn-primary" href="https://wa.me/917358364959?text='+encodeURIComponent('Hi Tutee Connect, I just sent an enquiry about studying in France.')+'" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><button type="button" class="again">Send another enquiry</button></div></div>';
+  $('#consultation-form').innerHTML='<div class="done'+(animate?'':' still')+'" tabindex="-1"><div class="tick morph"><svg width="32" height="32"><use href="#i-check"/></svg></div><h3>Merci'+(first?', '+first:'')+'!</h3><p class="sub" style="margin-top:8px">'+(d.preview?'This is a preview, so nothing was sent. On the live site, ':'')+'A France advisor will contact you'+when+(d.preview?'.':' within one working day.')+' Want an answer sooner?</p>'+(d.preview?'':'<p class="cb-pref">Best time for your call? <a href="'+WA+'?text='+encodeURIComponent('Hi Tutee Connect, best time to call me about my France profile review: morning.')+'" target="_blank" rel="noopener noreferrer">Morning</a> · <a href="'+WA+'?text='+encodeURIComponent('Hi Tutee Connect, best time to call me about my France profile review: afternoon.')+'" target="_blank" rel="noopener noreferrer">Afternoon</a> · <a href="'+WA+'?text='+encodeURIComponent('Hi Tutee Connect, best time to call me about my France profile review: evening.')+'" target="_blank" rel="noopener noreferrer">Evening</a></p>')+'<div class="done-acts"><a class="btn btn-primary" href="'+WA+'?text='+encodeURIComponent('Hi Tutee Connect, I just sent an enquiry about studying in France.')+'" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><button type="button" class="again">Send another enquiry</button></div></div>';
   var dn=$('#consultation-form .done');if(animate&&dn){dn.focus({preventScroll:true});var r=dn.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)dn.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});}
   $('#consultation-form .again').addEventListener('click',function(){lsSet(LEAD_KEY,null);location.hash='enquire';location.reload();});}
 var prevDone=lsGet(LEAD_KEY);if(prevDone&&Date.now()-prevDone.at<30*864e5)showDone(prevDone,false);
-(function(){var ph=$('#f-phone'),cc=$('#f-cc');if(!ph)return;function chk(){if(!ph.value.trim())return;var r=checkPhone(cc?cc.value:'+91',ph.value);setErr('phone_number',r.ok?'':r.msg);}
+(function(){var ph=$('#f-phone'),cc=$('#f-cc');if(!ph)return;function chk(){if(!ph.value.trim())return;var r=checkPhone(cc?cc.value:(AE?'+971':'+91'),ph.value);setErr('phone_number',r.ok?'':r.msg);}
   ph.addEventListener('blur',chk);var last=cc?cc.value:'';setInterval(function(){if(cc&&cc.value!==last){last=cc.value;chk();}},400);})();
 /* preferred contact: WhatsApp / phone or email (only the chosen one is required) */
 (function(){var rs=$$('input[name="contact_method"]',form),fp=form.querySelector('[data-f="phone_number"]'),fe=form.querySelector('[data-f="email"]');if(!rs.length||!fp||!fe)return;
@@ -1055,14 +1107,33 @@ form.addEventListener('submit',function(e){e.preventDefault();if(sending)return;
     .then(function(res){if(res&&res.success)done(false);else fail((res&&res.message)||'Something went wrong.');})
     .catch(function(){fail('We could not reach the server. Check your connection.');})
     .then(function(){clearTimeout(tm);sending=false;if(btn.isConnected){btn.disabled=false;btn.innerHTML=lab;}});
-  function fail(m){err.innerHTML=esc(m)+' Please try again, or <a href="https://wa.me/917358364959" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.';err.hidden=false;}
+  function fail(m){err.innerHTML=esc(m)+' Please try again, or <a href="'+WA+'" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.';err.hidden=false;}
 });
 
 /* ---------- copy email ---------- */
 if($('#copyMail'))$('#copyMail').addEventListener('click',function(){var t='business@tuteeconnect.com',ok=$('#mailOk');var done=function(){ok.hidden=false;setTimeout(function(){ok.hidden=true;},1800);};
   try{navigator.clipboard.writeText(t).then(done,function(){selectTx();});}catch(e){selectTx();}
   function selectTx(){var r=document.createRange();r.selectNodeContents($('#mailTx'));var s=getSelection();s.removeAllRanges();s.addRange(r);}});
+/* v78 phones: "See all 11 facts", "More questions" and the menu's dark-mode button */
+(function(){var gm=$('#glMore'),gl=$('#glance');if(gm&&gl){var n=$$('#glWrap tbody tr').length;if(n)gm.textContent='See all '+n+' facts';
+    gm.addEventListener('click',function(){var o=!gl.classList.contains('gl-open');gl.classList.toggle('gl-open',o);gm.setAttribute('aria-expanded',String(o));gm.textContent=o?'Show fewer facts':'See all '+n+' facts';});}
+  var qm=$('#qkMore'),qk=$('#quick-answers');if(qm&&qk){var c=$$('#qkList details').length,lab=function(o){return o?'Show fewer questions':'Show '+c+' more questions';};qm.textContent=lab(false);
+    qm.addEventListener('click',function(){var o=!qk.classList.contains('open');qk.classList.toggle('open',o);qm.setAttribute('aria-expanded',String(o));qm.textContent=lab(o);});}
+  var mt=$('#mmTheme'),tb=$('#themeBtn');if(mt&&tb){var sync=function(){var d=document.documentElement.getAttribute('data-theme')==='dark';mt.textContent=d?'Light mode':'Dark mode';mt.setAttribute('aria-pressed',String(d));};sync();
+    mt.addEventListener('click',function(){tb.click();});try{new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}catch(_){}}
+})();
+window.__fanInit=__fanInit;/* the footer link below sits outside this scope */
 window.__TC={FAQ:FAQ,UNIS:UNIS,HOW:HOW};
 })();
 /* footer "All 26 institutions" opens the university explorer, like the button in the Universities section */
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-open-explorer]');if(!a)return;var b=document.getElementById('utOpen');if(!b)return;e.preventDefault();b.click();});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-open-explorer]');if(!a)return;var b=document.getElementById('utOpen');if(!b)return;e.preventDefault();if(window.__fanInit)window.__fanInit();b.click();});
+/* late-loading background photos: give each section its photos about one screen before it scrolls into view */
+(function(){var els=['why','services'].map(function(id){return document.getElementById(id);}).concat([document.querySelector('footer')]).filter(Boolean);
+  function on(el){el.classList.add('bgr');}
+  if(!('IntersectionObserver' in window)){els.forEach(on);return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){on(e.target);io.unobserve(e.target);}});},{rootMargin:'100% 0px 100% 0px'});
+  /* start once the page has loaded (or at the first scroll, if that comes sooner), so these photos never compete
+     with the hero image, fonts and scripts for the first paint */
+  var go=false;function start(){if(go)return;go=true;removeEventListener('scroll',start);els.forEach(function(el){io.observe(el);});}
+  if(document.readyState==='complete')start();else{addEventListener('load',start);addEventListener('scroll',start,{passive:true});}})();
+

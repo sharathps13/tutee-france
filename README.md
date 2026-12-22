@@ -13,9 +13,12 @@ The redesigned France page (v62, November 2026), with:
 index.html                     the landing page (plain HTML, no build step)
 img/                           hero photos, section photos, header logo
 assets/js/fr-boot.js           runs first: theme, hero photo, explorer-tab state
+scripts/region-ae.mjs          the UAE version's wording (see "India and UAE versions")
 assets/js/fr-main.js           page interactions, university explorer, lead form
 assets/js/fr-ai.js             Tutee AI (local knowledge engine)
 assets/js/fr-news.js           live news bar + "All updates" panel
+assets/js/fr-leave.js          the "Wait! Are you sure you want to go?" card
+assets/fonts/                  Fraunces and Quicksand (self-hosted, so no request to Google Fonts)
 netlify/functions/enquiry.mjs  POST /api/enquiry → Apps Script (Sheets + email)
 netlify/functions/reviews.mjs  GET /api/reviews → Google Places API (New) reviews
 netlify.toml                   publish settings, 404 rules, security headers
@@ -24,6 +27,56 @@ apps-script/README.md          lead setup, step by step
 ```
 
 Every script is a same-origin file, because the Content-Security-Policy in `netlify.toml` allows no inline scripts. Keep it that way: an inline `<script>` added to `index.html` will be blocked on Netlify.
+
+## India and UAE versions
+
+Visitors in the UAE see a UAE version of the page; India and every other country see the India version (`index.html`). The address is the same for both.
+
+- **How it works:** on every deploy, `scripts/netlify-build.sh` runs `scripts/build-regions.mjs`, which copies `index.html` to `index-ae.html` and swaps in the UAE wording from `scripts/region-ae.mjs`. A rule in `netlify.toml` serves `index-ae.html` to visitors whose IP address is in the UAE (`Country = ["AE"]`).
+- **What changes for the UAE:**
+  - Dubai office, number and WhatsApp first.
+  - Campus France UAE deadlines and steps, ending with the visa at VFS Global Abu Dhabi.
+  - No Charpak (it is for students in India).
+  - Loans described for UAE residents.
+  - Stay-back rules by passport.
+  - The form starts at +971 and the journey card at Dubai.
+- **Scripts:** the scripts read `data-region="ae"` on `<html>` for their own UAE text, in `fr-main.js` (steps, FAQ chat, phone code, WhatsApp), `fr-ai.js` (Tutee AI) and `fr-news.js` (no India-only news).
+- **Editing:** when you change a sentence that has a UAE version, change it in `scripts/region-ae.mjs` too. The Netlify build log lists any India text it could no longer find (`[region] UAE: India text not found…`). Nothing breaks if it can't: that sentence simply stays in its India wording.
+- **Preview the UAE page:** open `/index-ae.html` on the live site, or run `node scripts/build-regions.mjs` locally and open `index-ae.html`.
+
+## Performance (v76)
+
+The page is tuned for fast loading and smooth scrolling. Keep these in mind when editing:
+
+- **Fonts** are self-hosted in `assets/fonts/`. The three files the first screen needs are preloaded in `<head>`.
+- **Photos** come in several widths (`img/hero-day-800/1200/1600/2048/3155.webp` and so on). Each `srcset` lets phones download a small file. The night photo loads only after the page has loaded, or when someone switches to dark mode.
+- **Section background photos** (Why France, What we do, footer) start loading after the page has loaded. `fr-boot.js` adds the `lzbg` class and `fr-main.js` adds `bgr` to each section.
+- **Below-the-fold widgets** start through `lazyRun()` in `fr-main.js`, one widget per task. Each one starts shortly before its section scrolls into view, or when the page is idle.
+  - A widget that sets its section's height is started straight away, so anchor links (`#faq`, `#enquire`) land in the right place.
+  - The passport's first stage is written into the HTML for the same reason.
+- **Off-screen sections pause their animations** (`.off0` and `.is-off`).
+- **Unused CSS was removed** in v76. If you bring back an old component, bring back its CSS too.
+
+## Phone layout (v78)
+
+The client chose the phone layout per section in December 2026. These rules apply only up to 700 px wide; the bottom bar and menu up to 767 px. Desktop and tablet are unchanged. The CSS is the "v78 phone layouts" block at the end of the main `<style>` in `index.html`.
+
+- **Header:** logo and menu only. Dark mode is a button in the menu.
+- **Bottom bar:** WhatsApp and "France profile review". Tutee AI is in the menu.
+- **Hero:** one full-width button, universities as a link, and the three stats as chips.
+- **How it works:** one boarding pass at a time. Swipe it, or use the dots and arrows under it.
+- **What we do:** three stage tabs, each listing its services. There's no auto-advance on phones.
+- **Funding:** three short stacked cards. The `.fc-sum` sentences are shown only on phones.
+- **Pathway:** the passport at full size, with a smaller photo, larger text and arrows. The stage chips are hidden. Since v79 it has a solid navy cover with the stage number, and the stage text sits on a plain white page (dark navy in dark mode), with no foil or pattern behind it.
+- **At a glance:** four key facts (`.gl-tiles`) and a "See all 11 facts" button that opens the table.
+- **FAQ:** topics with their questions. The quick answers open from "Show 9 more questions".
+- **Unchanged:** Why France, Universities, Loan partners, Family, Reviews, Let's begin and the footer keep the November (v59) phone layout.
+- **Since v79, on every screen:**
+  - Loan partners comes before Funding support.
+  - The "All 5 steps / stages in text" and "Family rules … in text" boxes are gone.
+- **Since v79, on phones:**
+  - Section intros are never cut off.
+  - The review card beside the form uses larger, darker text.
 
 ## How a lead travels
 

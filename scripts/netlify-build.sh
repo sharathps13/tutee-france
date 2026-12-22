@@ -2,8 +2,12 @@
 # Netlify build step for this static site (netlify.toml: [build] command).
 #
 # Netlify runs this on its own copy of the repository just before publishing,
-# so nothing here changes the files in Git. It does four things:
+# so nothing here changes the files in Git. It does five things:
 #
+#   0. Builds the UAE version of the page, index-ae.html, from index.html with
+#      scripts/build-regions.mjs (the UAE wording is in scripts/region-ae.mjs).
+#      netlify.toml serves it to visitors in the UAE; everyone else gets
+#      index.html, the India version.
 #   1. Fills in absolute URLs. The canonical link, og:url, og:image and the
 #      JSON-LD need the site's full address, which the repository doesn't know.
 #      In the HTML those tags sit inside comments that start with "seo:abs"
@@ -22,8 +26,10 @@
 
 set -u
 
-# Indexable pages and their public paths, in the same order.
-PAGES="index.html"
+# Pages that get the absolute URLs and the preview noindex. index-ae.html is the
+# UAE version of "/" (same address, chosen by country), so it is not in the sitemap.
+PAGES="index.html index-ae.html"
+# Public paths for sitemap.xml.
 PATHS="/"
 
 log() { echo "[seo] $*"; }
@@ -37,6 +43,12 @@ log "context=$CTX site=${SITE:-<not set>}"
 for d in "Claude outputs" "assets/img/photos/Claude outputs" "Start Local Server.command"; do
   if [ -e "$d" ]; then rm -rf "$d" && log "removed from publish folder: $d"; fi
 done
+
+# 0. The UAE version. If Node is missing or the script fails, a copy of the India
+# page stands in, so visitors in the UAE never get a 404.
+if node scripts/build-regions.mjs; then :; else
+  cp index.html index-ae.html && log "WARNING: UAE page not built; index-ae.html is a copy of index.html"
+fi
 
 # 3. Non-production deploys: noindex every page.
 if [ "$CTX" != "production" ]; then
