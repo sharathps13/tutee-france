@@ -387,12 +387,22 @@ function front(u){return '<div class="pc-art"><span class="greet">Bonjour de</sp
 var __fanInit=lazyRun('#universities',function(){var pick=[0,1,7,8,23],pos=[[-14,-90,10,-24,-200,-4],[-6,-40,0,-12,-100,8],[0,0,0,0,0,0],[7,40,6,12,100,10],[14,90,12,24,200,-2]],fan=$('#utFan');
   fan.innerHTML=pick.map(function(i,k){var u=UNIS[i],p=pos[k];return '<button type="button" class="pc-mini t-'+u.t+'" data-i="'+i+'" style="--r:'+p[0]+'deg;--x:'+(p[1]*.35)+'px;--y:'+p[2]+'px;--r2:'+p[3]+'deg;--x2:'+p[4]+'px;--y2:'+p[5]+'px;z-index:'+(k===2?6:5-Math.abs(k-2))+'" aria-label="Open '+u.n+' in the explorer"><span class="pc-f" style="position:absolute;inset:0">'+front(u)+'</span></button>';}).join('');
   /* v42: the explorer opens in its own browser tab (same page, #explore hash); falls back to the in-page view if tabs are blocked */
-  function tab(e,i){var th=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark',bg=th==='light'?'#EEF2FC':'#0B1B3F',h=('<!doctype html>'+(typeof SRC0N==='string'?SRC0N:SRC0N.outerHTML)).replace(/<head([^>]*)>/i,'<head$1><base href="'+String(document.baseURI).replace(/[#].*$/,'').replace(/"/g,'%22')+'"><link rel="icon" type="image/png" href="'+FAVI+'"><style>html.ux-solo,html.ux-solo body{background:'+bg+'!important}html.ux-solo body{visibility:hidden}html.ux-solo .ux{visibility:visible}<\/style>'),w=null;
+  function tab(e,i){var th=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark',bg=th==='light'?'#EEF2FC':'#0B1B3F',h=('<!doctype html>'+(typeof SRC0N==='string'?SRC0N:SRC0N.outerHTML)).replace(/<head([^>]*)>/i,'<head$1><base href="'+String(document.baseURI).replace(/[#].*$/,'').replace(/"/g,'%22')+'"><link rel="icon" type="image/png" href="'+FAVI+'"><style>html.ux-solo,html.ux-solo body{background:'+bg+'!important}html.ux-solo body{visibility:hidden}html.ux-solo .ux{visibility:visible}html.ux-solo body>*:not(.ux):not(.ov):not(svg):not(style):not(script){display:none!important}<\/style>')
+      /* v86: a lighter explorer tab. The hero photo preload and srcset go, and the rest of the page is display:none while the
+         explorer shows, so the browser lays out and loads only the explorer. (The copy of the page is taken when this script
+         runs, so it never had the scripts that come after it: endSolo loads them if the visitor goes on to the page.) */
+      .replace(/<link rel="preload" as="image"[^>]*>/,'')
+      .replace(/(<img class="hbg-img[^>]*?) srcset="[^"]*"/g,'$1')/* the page's copy was taken after fr-boot.js gave the hero photo its srcset */,w=null;
     /* blob URL first: a real address, so the browser shows the favicon and title (about:blank tabs never get a favicon) */
     try{var u=URL.createObjectURL(new Blob([h],{type:'text/html'}));w=window.open(u+'#tcx='+(i!=null?i:-1)+'.'+th,'_blank');if(w){setTimeout(function(){try{URL.revokeObjectURL(u);}catch(_){}},60000);return;}}catch(_){w=null;}
     try{w=window.open('','_blank');if(w){try{w.name='tcx:'+(i!=null?i:-1)+':'+th;}catch(_){}w.document.open();w.document.write(h);w.document.close();return;}}catch(_){}
     openUX(e,i);}
   $$('.pc-mini',fan).forEach(function(b){b.addEventListener('click',function(e){tab(e,+b.dataset.i);});});
+  /* v86 phones: deal the cards out into a wider fan when the fan is in view, and stack them again once it has left,
+     so it plays each time you scroll back (the CSS only acts up to 700 px wide) */
+  if(!reduce&&'IntersectionObserver' in window){fan.classList.add('fan-js');new IntersectionObserver(function(es){var en=es[es.length-1];
+    if(en.isIntersecting&&en.intersectionRatio>=.45)fan.classList.add('spread');else if(!en.isIntersecting)fan.classList.remove('spread');},{threshold:[0,.45]}).observe(fan);}
+
   $('#utOpen').addEventListener('click',function(e){tab(e,null);});
 });
 /* explorer chrome */
@@ -401,8 +411,14 @@ function openUX(e,focusI){lastFocus=e.currentTarget;var r=e.currentTarget.getBou
   ux.hidden=false;document.body.classList.add('ux-open');ux.scrollTop=0;requestAnimationFrame(function(){requestAnimationFrame(function(){ux.classList.add('show');});});
   render();setTimeout(function(){if(focusI!=null){var c=$('.pc[data-i="'+focusI+'"]',ux);if(c){c.scrollIntoView({block:'center'});c.classList.add('flip');c.focus();}}else $('#uxBack').focus();},reduce?0:650);
   try{history.replaceState(null,'','#explore');}catch(_){}}
-function closeUX(){ux.classList.remove('show');setTimeout(function(){ux.hidden=true;document.body.classList.remove('ux-open');if(lastFocus)lastFocus.focus();},reduce?0:800);tray.classList.add('away');try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}}
-$('#uxBack').addEventListener('click',function(){var R=document.documentElement;if(R.classList.contains('ux-solo')){ux.classList.add('solo-x');R.classList.remove('ux-solo');void ux.offsetWidth;requestAnimationFrame(function(){ux.classList.remove('solo-x');closeUX();});}else closeUX();});
+/* v86: leaving the explorer in its own tab (Back, Escape, or a card's enquiry button) shows the page: load the scripts the
+   explorer tab was opened without, and let the hero photo (fr-boot.js) and the layout code catch up */
+function endSolo(){var R=document.documentElement;if(!R.classList.contains('ux-solo'))return;R.classList.remove('ux-solo');
+  ['assets/js/fr-ai.js','assets/js/fr-news.js','assets/js/fr-leave.js'].forEach(function(f){if(document.querySelector('script[src$="'+f+'"]'))return;var n=document.createElement('script');n.src=f;document.body.appendChild(n);});
+  try{dispatchEvent(new Event('tc:solo-end'));dispatchEvent(new Event('resize'));}catch(_){}}
+function closeUX(){if(document.documentElement.classList.contains('ux-solo')){ux.classList.add('solo-x');endSolo();void ux.offsetWidth;requestAnimationFrame(function(){ux.classList.remove('solo-x');closeUX();});return;}
+  ux.classList.remove('show');setTimeout(function(){ux.hidden=true;document.body.classList.remove('ux-open');if(lastFocus)lastFocus.focus();},reduce?0:800);tray.classList.add('away');try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}}
+$('#uxBack').addEventListener('click',function(){closeUX();});
 ux.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('.ov.show')){closeUX();}});
 /* floating France glyphs in explorer background */
 (function(){var s='',sd=11,G=['✦','✈','♥','✦','⚜','✦'];function r(){sd=(sd*16807)%2147483647;return sd/2147483647;}
@@ -1003,7 +1019,7 @@ lazyRun('#enquire',function(){setOrigin(start,true);});
 })();
 /* ---------- seamless section blending ---------- */
 (function(){
-  function apply(){var seam=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--seam'))||120,lead=innerWidth<700?24:40;
+  function apply(){var seam=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--seam'))||120,lead=innerWidth<=700?12:40;/* v86: 12 px on phones (was 24) */
     var all=$$('main>section');
     all.forEach(function(e){e.classList.remove('seam');e.style.paddingTop='';e.style.paddingBottom='';e.style.scrollMarginTop='';});
     var pads=all.map(function(e){var c=getComputedStyle(e);return [parseFloat(c.paddingTop)||0,parseFloat(c.paddingBottom)||0];});

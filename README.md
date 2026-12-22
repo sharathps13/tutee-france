@@ -85,6 +85,13 @@ The client chose the phone layout per section in December 2026. These rules appl
 - **Since v80, on every screen:**
   - The review card beside the form in Let's begin is gone.
   - The "Wait! Are you sure you want to go?" card (`fr-leave.js`) shows only when a desktop mouse leaves the page through the top edge, towards the tabs or the close button. It never shows on phones or tablets, or when you switch tabs. Browsers don't tell a page that it's being closed, so this is the closest signal there is.
+- **Since v86, on phones:**
+  - Sections sit closer together. The cross-fade between sections (`--seam`) is 40 px instead of 72 px, and the lead-in above each section's content is 12 px instead of 24 px (the seam code in `fr-main.js`). The phone page is about 500 px shorter.
+  - The university postcards spread out into a wider fan when the fan scrolls into view, then float gently. They fold back when you scroll away, so it plays again next time. This is the `fan-js` / `spread` CSS and an IntersectionObserver in `fr-main.js`. With reduced motion, the cards stay still.
+- **Since v86, the explorer tab (on every screen):**
+  - It opens faster. It no longer loads the hero photo, and the rest of the page stays hidden (`display:none`) until you leave the explorer. Its entrance fade is shorter.
+  - On leaving the explorer (Back, Escape, or a card's enquiry button), `endSolo()` shows the page and loads Tutee AI, the news bar and the exit card. Before v86, leaving through Escape or a card's button left a blank page.
+  - The small blue dot at the bottom was the empty compare bar (`.tray`) showing through, and it's fixed.
 
 ## How a lead travels
 
