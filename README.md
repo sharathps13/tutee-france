@@ -70,7 +70,7 @@ The client chose the phone layout per section in December 2026. These rules appl
 
 - **Header:** logo and menu only. Dark mode is a button in the menu.
 - **Bottom bar:** WhatsApp and "France profile review". Tutee AI is in the menu. Since v82 the "France profile review" button uses the logo's red (#8C0304, darker #6F1010 when pressed) with white text.
-- **Hero:** one full-width button, universities as a link, and the three stats as chips.
+- **Hero (since v85, a minimal version modelled on the Ireland page):** the photo shows at the top and the text sits at the bottom over a dark fade. It has the intake line in gold, the headline, one short sentence (`.intro-m`), one full-width button, and three short facts in a row (`.trust-m`: Free profile review, 1,700+ English-taught degrees, 26 top universities). The longer intro, the rotating "Your degree in Paris…" line, the "Explore 26 Top Universities" link, the "Bienvenue!" word and the longer facts (`.trust`) are hidden on phones and stay on larger screens. The CSS is the "v84/v85 phones" block.
 - **How it works:** one boarding pass at a time. Swipe it, or use the dots and arrows under it.
 - **What we do:** three stage tabs, each listing its services. There's no auto-advance on phones.
 - **Funding:** three short stacked cards. The `.fc-sum` sentences are shown only on phones.

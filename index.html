@@ -2613,6 +2613,36 @@ html[data-region="ae"] [data-region-only="in"],html:not([data-region="ae"]) [dat
 }
 
 
+/* ===== v84/v85 phones: a minimal hero, modelled on the Ireland page (irelandtutee.netlify.app).
+   The photo shows at the top and the text sits at the bottom over a dark fade: the intake line in gold, the headline,
+   one short sentence, one button, and three short facts split by thin lines. On phones the longer intro (.intro), the
+   rotating city line, the universities link and the longer facts (.trust) are hidden; .intro-m and .trust-m replace them. ===== */
+.intro-m,.trust-m{display:none}
+@media (max-width:700px){
+  .hero{min-height:100svh!important;justify-content:flex-end!important;padding-block:96px 34px!important}
+  .hero .wrap{gap:0!important}
+  .hero .hbg-shade{background:linear-gradient(180deg,rgba(5,11,30,.72) 0%,rgba(5,11,30,.12) 20%,rgba(5,11,30,.55) 34%,rgba(5,11,30,.88) 56%,rgba(5,11,30,.95) 100%)!important}
+  :root[data-theme="light"] .hero .hbg-shade{background:linear-gradient(180deg,rgba(12,30,86,.7) 0%,rgba(12,30,86,.1) 20%,rgba(12,30,86,.52) 34%,rgba(10,26,74,.86) 56%,rgba(9,22,64,.94) 100%)!important}
+  .hero .hero-scrim{display:none}
+  .hero .hello{display:flex!important;align-items:center;gap:8px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;white-space:normal!important;font-size:13.5px!important;line-height:1.35;letter-spacing:.02em;color:#FBCB5C;text-shadow:0 1px 10px rgba(5,11,30,.6)}
+  .hero .hello .hl-x{display:none}
+  .hero .hello .flag{width:20px;height:14px;border-radius:3px}
+  .hero h1{margin:12px 0 0!important;font-size:34px!important;line-height:1.08!important;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(5,11,30,.45)}
+  .hero h1 .l2{display:none!important}
+  .hero .intro{display:none!important}
+  .hero .intro-m{display:block;margin:14px 0 0;font-size:16.5px;line-height:1.5;color:rgba(255,255,255,.9);text-shadow:0 1px 12px rgba(5,11,30,.5)}
+  .hero-ctas{margin-top:24px!important;gap:0!important}
+  .hero-ctas .btn-primary{min-height:54px!important;font-size:16px!important;padding:12px 18px!important}
+  .hero-ctas .btn-ghost{display:none!important}
+  .hero .trust{display:none!important}
+  .hero .trust-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}
+  .hero .trust-m div{padding:0 8px 0 12px;border-left:1px solid rgba(255,255,255,.2)}
+  .hero .trust-m div:first-child{padding-left:0;border-left:0}
+  .hero .trust-m b{display:block;font-family:var(--display);font-size:20px;line-height:1.15;font-weight:700;color:#fff}
+  .hero .trust-m span{display:block;margin-top:4px;font-size:12.5px;line-height:1.3;font-weight:600;color:rgba(255,255,255,.78)}
+}
+@media (max-width:340px){.hero h1{font-size:30px!important}.hero .hello{font-size:12.5px!important}}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2670,9 +2700,11 @@ html[data-region="ae"] [data-region-only="in"],html:not([data-region="ae"]) [dat
   <span class="tricolor" aria-hidden="true"></span>
   <div class="wrap">
     <div>
-      <span class="hello rise"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>Bienvenue! • Sept 2027 &amp; Jan 2028 Intakes Open</span>
+      <span class="hello rise"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span><span class="hl-x">Bienvenue! • </span>Sept 2027 &amp; Jan 2028 Intakes Open</span>
       <h1 class="rise d1">Study in France. Launch Your European Career. <span class="l2">Your degree in <span class="city-wrap"><span class="city" id="city">Paris</span></span> is closer than you think.</span></h1>
       <p class="intro rise d2">Access 1,700+ English-taught degrees across France's Grandes Écoles, top business schools, and public universities. From Campus France to your VLS-TS visa—we guide every step.</p>
+      <!-- phones (v85): a shorter intro and three short facts; the full intro and facts above are for larger screens -->
+      <p class="intro-m rise d2">From Campus France to your student visa, we guide every step.</p>
       <div class="hero-ctas rise d3">
         <a class="btn btn-primary" href="#consultation-form">Request my France profile review <span class="arrow">→</span></a>
         <a class="btn btn-ghost" href="#universities">Explore 26 Top Universities</a>
@@ -2683,6 +2715,7 @@ html[data-region="ae"] [data-region-only="in"],html:not([data-region="ae"]) [dat
         <div><b>1,700+</b><span>English-taught programmes</span></div>
         <div><b>Campus France</b><span>Step-by-step process guidance</span></div>
       </div>
+      <div class="trust-m rise d4"><div><b>Free</b><span>France profile review</span></div><div><b>1,700+</b><span>English-taught degrees</span></div><div><b>26</b><span>top universities</span></div></div>
     </div>
     <div class="hero-side" role="img" aria-label="Paris from the Montparnasse Tower, with the Eiffel Tower on the skyline">
     </div>
