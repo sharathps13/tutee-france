@@ -62,12 +62,12 @@ The page is tuned for fast loading and smooth scrolling. Keep these in mind when
 The client chose the phone layout per section in December 2026. These rules apply only up to 700 px wide; the bottom bar and menu up to 767 px. Desktop and tablet are unchanged. The CSS is the "v78 phone layouts" block at the end of the main `<style>` in `index.html`.
 
 - **Header:** logo and menu only. Dark mode is a button in the menu.
-- **Bottom bar:** WhatsApp and "France profile review". Tutee AI is in the menu.
+- **Bottom bar:** WhatsApp and "France profile review". Tutee AI is in the menu. Since v82 the "France profile review" button uses the logo's red (#8C0304, darker #6F1010 when pressed) with white text.
 - **Hero:** one full-width button, universities as a link, and the three stats as chips.
 - **How it works:** one boarding pass at a time. Swipe it, or use the dots and arrows under it.
 - **What we do:** three stage tabs, each listing its services. There's no auto-advance on phones.
 - **Funding:** three short stacked cards. The `.fc-sum` sentences are shown only on phones.
-- **Pathway (since v80):** a vertical timeline (`.pw-tl` in `index.html`) with all five stages in plain text. The passport, its photos and the floating documents are hidden on phones and keep working on tablet and desktop. The timeline is static HTML, so if a stage changes, update both the `ST` list in `fr-main.js` and `.pw-tl`.
+- **Pathway (since v81):** five numbered steps in a row and one stage card under them (`.pw-m` in `index.html`). Tap a step, use the arrows, or swipe the card. The card keeps the height of the longest stage, so nothing below it moves. It runs on radio buttons and labels, so it works before `fr-main.js` loads; the script adds swipe and stops the page jumping on a tap. The passport, its photos and the floating documents are hidden on phones and keep working on tablet and desktop. The stage text is written twice, so if a stage changes, update both the `ST` list in `fr-main.js` and `.pw-tl`. (v80 used a full timeline, which the client found too long.)
 - **At a glance:** four key facts (`.gl-tiles`) and a "See all 11 facts" button that opens the table.
 - **FAQ:** topics with their questions. The quick answers open from "Show 9 more questions".
 - **Unchanged:** Why France, Universities, Loan partners, Family, Reviews, Let's begin and the footer keep the November (v59) phone layout.

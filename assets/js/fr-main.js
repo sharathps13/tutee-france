@@ -1122,6 +1122,17 @@ if($('#copyMail'))$('#copyMail').addEventListener('click',function(){var t='busi
   var mt=$('#mmTheme'),tb=$('#themeBtn');if(mt&&tb){var sync=function(){var d=document.documentElement.getAttribute('data-theme')==='dark';mt.textContent=d?'Light mode':'Dark mode';mt.setAttribute('aria-pressed',String(d));};sync();
     mt.addEventListener('click',function(){tb.click();});try{new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}catch(_){}}
 })();
+/* ---------- pathway on phones (v81): stepper and one stage card. The radio buttons and labels in the HTML work on
+   their own; this adds swipe, and keeps the page still when a label is tapped (a label click focuses its radio,
+   which would scroll the page to it). ---------- */
+(function(){var m=$('.pw-m');if(!m)return;var rs=$$('.pw-r',m);
+  function go(j){if(j<0||j>=rs.length)return;rs[j].checked=true;}
+  m.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('label[for]');if(!l||!m.contains(l))return;var r=document.getElementById(l.htmlFor);if(!r)return;e.preventDefault();r.checked=true;});
+  var c=$('.pw-card',m),x0=null,y0=0;if(!c)return;
+  c.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;},{passive:true});
+  c.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.3)return;var i=rs.findIndex(function(r){return r.checked;});go(i+(dx<0?1:-1));},{passive:true});
+})();
 window.__fanInit=__fanInit;/* the footer link below sits outside this scope */
 window.__TC={FAQ:FAQ,UNIS:UNIS,HOW:HOW};
 })();

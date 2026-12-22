@@ -1675,7 +1675,10 @@ html.ux-solo .ux.show>.ux-bg{animation-name:uxSoloBg;animation-duration:.9s}
   :root[data-theme="light"] .mb-ai{background:#fff;color:#0B1B3F;border-color:rgba(36,87,197,.3)}
   .mb-ai .tai-orb{width:34px;height:34px}
   .mb-ai .tai-orb::after{inset:-3px}
-  .mb-go{flex:1;min-width:0;background:var(--orange);color:var(--cta-ink,#0B1B3F);border:0;white-space:nowrap;padding:0 12px}
+  /* v82: the logo's red (#8C0304, sampled from img/logo-full.webp), with the logo's darker shade (#6F1010) when pressed */
+  .mb-go{flex:1;min-width:0;background:#8C0304;color:#fff;border:0;white-space:nowrap;padding:0 12px;box-shadow:0 8px 18px -10px rgba(140,3,4,.85)}
+  .mb-go:active{background:#6F1010}
+  :root[data-theme="dark"] .mb-go{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 8px 18px -10px rgba(0,0,0,.8)}
   .mb-wa{flex:none;width:46px;padding:0;border:0;background:#25D366;color:#fff;box-shadow:0 6px 16px -8px rgba(37,211,102,.8)}
   .mb-wa:active{background:#1EBE5A}
   .mb-news{flex:none;width:46px;padding:0;border:1px solid rgba(255,255,255,.18);background:rgba(224,40,63,.16);color:#fff;flex-direction:column;gap:2px;font-size:9.5px;letter-spacing:.1em}
@@ -2489,20 +2492,78 @@ html.lzbg .off0,html.lzbg .off0 *,html.lzbg .off0 *::before,html.lzbg .off0 *::a
   .qk.open .qk-more{margin-bottom:14px}
 }
 @media (max-width:380px){#phases .ph-t{font-size:12px!important}#phases .ph-tab{padding:6px 5px!important}}
-/* ===== v80 phones: the pathway as a timeline (the passport stays on larger screens) ===== */
-.pw-tl{display:none}
+/* ===== v81 phones: the pathway as a stepper and one stage card (the passport stays on larger screens) ===== */
+.pw-m{display:none}
 @media (max-width:700px){
   #pb,#sbDocs,#pathway .sb-glow,#pathway .sb-sweep{display:none!important}
-  .pw-tl{display:block;list-style:none;margin:20px 0 0;padding:0}
-  .pw-tl>li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding-bottom:22px}
-  .pw-tl>li:last-child{padding-bottom:0}
-  .pw-tl>li:not(:last-child)::before{content:"";position:absolute;left:19px;top:42px;bottom:2px;width:2px;border-radius:2px;background:linear-gradient(var(--tc),color-mix(in srgb,var(--tc) 25%,transparent))}
-  .pw-n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#fff;font:700 17px/1 var(--display);box-shadow:0 8px 18px -10px var(--tc)}
-  .pw-tl small{display:block;margin-top:1px;font:700 11.5px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
-  :root[data-theme="dark"] .pw-tl small{color:#FBCB5C}
-  .pw-tl h3{margin:4px 0 6px;font-family:var(--display);font-size:20px;line-height:1.22;color:var(--ink)}
+  .pw-m{display:block;position:relative;margin-top:20px}
+  .pw-r{position:absolute;top:40px;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+  .pw-step{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 -6px 16px}
+  .pw-step::before,.pw-fill{content:"";position:absolute;top:18px;left:10%;height:3px;border-radius:3px;margin-top:-1.5px}
+  .pw-step::before{right:10%;background:rgba(15,36,98,.14)}
+  .pw-fill{width:0;background:var(--ac);transition:width .35s ease,background-color .35s ease}
+  .pw-step label{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pw-step b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid rgba(15,36,98,.22);background:#fff;color:#5A6385;font:700 15px/1 var(--display);transition:transform .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+  .pw-step span{font:600 12px/1.2 var(--body);color:var(--ink);opacity:.75}
+  .pw-card{position:relative;overflow:hidden;border-radius:20px;background:#fff;border:1px solid rgba(15,36,98,.1);box-shadow:0 22px 44px -30px rgba(15,36,98,.5);padding:20px 18px 10px;touch-action:pan-y}
+  .pw-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--ac);transition:background-color .35s ease}
+  .pw-tl,.pw-navs{display:grid;list-style:none;margin:0;padding:0}
+  .pw-tl>li,.pw-nav{grid-area:1/1;visibility:hidden;opacity:0}
+  .pw-tl small{display:block;font:700 11.5px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--tc) 78%,#000)}
+  .pw-tl h3{margin:6px 0 8px;font-family:var(--display);font-size:21px;line-height:1.22;color:var(--ink)}
   .pw-tl p{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink);opacity:.86}
+  .pw-nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:8px;border-top:1px solid rgba(15,36,98,.08)}
+  .pw-a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;color:var(--ac);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+  label.pw-a:active{background:rgba(15,36,98,.07)}
+  .pw-a.off{opacity:.25;cursor:default}
+  .pw-c{font:600 13px/1 var(--body);color:var(--ink);opacity:.7;letter-spacing:.04em}
+  #pws1:checked~*{--ac:#2457C5}
+  #pws1:checked~.pw-card .pw-tl>li:nth-child(1),#pws1:checked~.pw-card .pw-nav:nth-child(1){visibility:visible;opacity:1;transition:opacity .3s ease}
+  #pws1:checked~.pw-step label:nth-of-type(1) b{background:var(--tc);border-color:var(--tc);color:#fff;transform:scale(1.14);box-shadow:0 8px 18px -8px var(--tc)}
+  #pws1:checked~.pw-step label:nth-of-type(1) span{opacity:1;font-weight:700}
+  #pws1:checked~.pw-step .pw-fill{width:calc(80% * 0 / 4)}
+  #pws1:focus-visible~.pw-step label:nth-of-type(1) b{outline:3px solid var(--tc);outline-offset:3px}
+  #pws2:checked~*{--ac:#13693D}
+  #pws2:checked~.pw-card .pw-tl>li:nth-child(2),#pws2:checked~.pw-card .pw-nav:nth-child(2){visibility:visible;opacity:1;transition:opacity .3s ease}
+  #pws2:checked~.pw-step label:nth-of-type(2) b{background:var(--tc);border-color:var(--tc);color:#fff;transform:scale(1.14);box-shadow:0 8px 18px -8px var(--tc)}
+  #pws2:checked~.pw-step label:nth-of-type(2) span{opacity:1;font-weight:700}
+  #pws2:checked~.pw-step label:nth-of-type(-n+1) b{border-color:var(--tc);color:var(--tc)}
+  #pws2:checked~.pw-step .pw-fill{width:calc(80% * 1 / 4)}
+  #pws2:focus-visible~.pw-step label:nth-of-type(2) b{outline:3px solid var(--tc);outline-offset:3px}
+  #pws3:checked~*{--ac:#CE1126}
+  #pws3:checked~.pw-card .pw-tl>li:nth-child(3),#pws3:checked~.pw-card .pw-nav:nth-child(3){visibility:visible;opacity:1;transition:opacity .3s ease}
+  #pws3:checked~.pw-step label:nth-of-type(3) b{background:var(--tc);border-color:var(--tc);color:#fff;transform:scale(1.14);box-shadow:0 8px 18px -8px var(--tc)}
+  #pws3:checked~.pw-step label:nth-of-type(3) span{opacity:1;font-weight:700}
+  #pws3:checked~.pw-step label:nth-of-type(-n+2) b{border-color:var(--tc);color:var(--tc)}
+  #pws3:checked~.pw-step .pw-fill{width:calc(80% * 2 / 4)}
+  #pws3:focus-visible~.pw-step label:nth-of-type(3) b{outline:3px solid var(--tc);outline-offset:3px}
+  #pws4:checked~*{--ac:#B07A00}
+  #pws4:checked~.pw-card .pw-tl>li:nth-child(4),#pws4:checked~.pw-card .pw-nav:nth-child(4){visibility:visible;opacity:1;transition:opacity .3s ease}
+  #pws4:checked~.pw-step label:nth-of-type(4) b{background:var(--tc);border-color:var(--tc);color:#fff;transform:scale(1.14);box-shadow:0 8px 18px -8px var(--tc)}
+  #pws4:checked~.pw-step label:nth-of-type(4) span{opacity:1;font-weight:700}
+  #pws4:checked~.pw-step label:nth-of-type(-n+3) b{border-color:var(--tc);color:var(--tc)}
+  #pws4:checked~.pw-step .pw-fill{width:calc(80% * 3 / 4)}
+  #pws4:focus-visible~.pw-step label:nth-of-type(4) b{outline:3px solid var(--tc);outline-offset:3px}
+  #pws5:checked~*{--ac:#7A2FD0}
+  #pws5:checked~.pw-card .pw-tl>li:nth-child(5),#pws5:checked~.pw-card .pw-nav:nth-child(5){visibility:visible;opacity:1;transition:opacity .3s ease}
+  #pws5:checked~.pw-step label:nth-of-type(5) b{background:var(--tc);border-color:var(--tc);color:#fff;transform:scale(1.14);box-shadow:0 8px 18px -8px var(--tc)}
+  #pws5:checked~.pw-step label:nth-of-type(5) span{opacity:1;font-weight:700}
+  #pws5:checked~.pw-step label:nth-of-type(-n+4) b{border-color:var(--tc);color:var(--tc)}
+  #pws5:checked~.pw-step .pw-fill{width:calc(80% * 4 / 4)}
+  #pws5:focus-visible~.pw-step label:nth-of-type(5) b{outline:3px solid var(--tc);outline-offset:3px}
+  :root[data-theme="dark"] .pw-step::before{background:rgba(255,255,255,.16)}
+  :root[data-theme="dark"] .pw-step b{background:#0F1A35;border-color:rgba(255,255,255,.22);color:#C9D2EA}
+  :root[data-theme="dark"] .pw-card{background:#0F1A35;border-color:rgba(255,255,255,.08);box-shadow:none}
+  :root[data-theme="dark"] .pw-tl small{color:#FBCB5C}
+  :root[data-theme="dark"] #pws2:checked~.pw-step label:nth-of-type(-n+1) b{color:#fff;background:color-mix(in srgb,var(--tc) 40%,#0F1A35)}
+  :root[data-theme="dark"] #pws3:checked~.pw-step label:nth-of-type(-n+2) b{color:#fff;background:color-mix(in srgb,var(--tc) 40%,#0F1A35)}
+  :root[data-theme="dark"] #pws4:checked~.pw-step label:nth-of-type(-n+3) b{color:#fff;background:color-mix(in srgb,var(--tc) 40%,#0F1A35)}
+  :root[data-theme="dark"] #pws5:checked~.pw-step label:nth-of-type(-n+4) b{color:#fff;background:color-mix(in srgb,var(--tc) 40%,#0F1A35)}
+  :root[data-theme="dark"] .pw-nav{border-top-color:rgba(255,255,255,.08)}
+  :root[data-theme="dark"] .pw-a{color:#FBCB5C}
+  :root[data-theme="dark"] label.pw-a:active{background:rgba(255,255,255,.08)}
 }
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.pw-m *{transition:none!important}}
 /* ===== v79 phones: readable passport and review card ===== */
 @media (max-width:700px){
   /* passport: a solid navy cover with the stage number, and the stage text on a plain page (no foil or guilloche behind it) */
@@ -2811,8 +2872,9 @@ html.lzbg .off0,html.lzbg .off0 *,html.lzbg .off0 *::before,html.lzbg .off0 *::a
         <div class="pb-leaf" id="pbLeaf" aria-hidden="true"></div>
       </div>
     </div>
-    <!-- phones (v80): the five stages as a timeline; the passport above is for larger screens -->
-    <ol class="pw-tl"><li style="--tc:#2457C5"><span class="pw-n" aria-hidden="true">1</span><div><small>Stage 1 · From arrival</small><h3>Study on a long-stay student visa</h3><p>Validate your VLS-TS online within three months of arriving. You can work part-time, up to 964 hours a year, from your first day in France.</p></div></li><li style="--tc:#13693D"><span class="pw-n" aria-hidden="true">2</span><div><small>Stage 2 · After graduation</small><h3>Graduate and look for work</h3><p>Master's-level graduates can get a residence permit to job-hunt or start a business. It lasts 12 months and cannot be renewed. Indian graduates get 2 years.</p></div></li><li style="--tc:#CE1126"><span class="pw-n" aria-hidden="true">3</span><div><small>Stage 3 · Your first job</small><h3>Switch to a work permit</h3><p>Change status with a job related to your studies that meets the salary threshold. Higher-skilled roles open the multi-year Talent permits and the EU Blue Card.</p></div></li><li style="--tc:#B07A00"><span class="pw-n" aria-hidden="true">4</span><div><small>Stage 4 · Long-term residence</small><h3>Get a 10-year resident card</h3><p>After five years of legal residence, you can apply for a 10-year resident card. You need B1 French and must pass the civic exam.</p></div></li><li style="--tc:#7A2FD0"><span class="pw-n" aria-hidden="true">5</span><div><small>Stage 5 · Citizenship</small><h3>Become a French citizen</h3><p>If you earned a French higher-education diploma after at least two years of study in France, you can apply after just 2 years of residence. You need B2 French and must pass the civic exam (32 out of 40).</p></div></li></ol>
+    <!-- phones (v81): the five stages as a stepper and one card; the passport above is for larger screens.
+         It works without JavaScript (radio buttons and their labels); fr-main.js adds swipe and keeps the page still on taps. -->
+    <div class="pw-m"><input type="radio" name="pw-stage" id="pws1" class="pw-r" checked aria-label="Stage 1 of 5: Study on a long-stay student visa"><input type="radio" name="pw-stage" id="pws2" class="pw-r" aria-label="Stage 2 of 5: Graduate and look for work"><input type="radio" name="pw-stage" id="pws3" class="pw-r" aria-label="Stage 3 of 5: Switch to a work permit"><input type="radio" name="pw-stage" id="pws4" class="pw-r" aria-label="Stage 4 of 5: Get a 10-year resident card"><input type="radio" name="pw-stage" id="pws5" class="pw-r" aria-label="Stage 5 of 5: Become a French citizen"><div class="pw-step" aria-hidden="true"><i class="pw-fill"></i><label for="pws1" style="--tc:#2457C5"><b>1</b><span>Study</span></label><label for="pws2" style="--tc:#13693D"><b>2</b><span>Graduate</span></label><label for="pws3" style="--tc:#CE1126"><b>3</b><span>Work</span></label><label for="pws4" style="--tc:#B07A00"><b>4</b><span>Settle</span></label><label for="pws5" style="--tc:#7A2FD0"><b>5</b><span>Citizen</span></label></div><div class="pw-card"><ol class="pw-tl"><li style="--tc:#2457C5"><small>Stage 1 · From arrival</small><h3>Study on a long-stay student visa</h3><p>Validate your VLS-TS online within three months of arriving. You can work part-time, up to 964 hours a year, from your first day in France.</p></li><li style="--tc:#13693D"><small>Stage 2 · After graduation</small><h3>Graduate and look for work</h3><p>Master's-level graduates can get a residence permit to job-hunt or start a business. It lasts 12 months and cannot be renewed. Indian graduates get 2 years.</p></li><li style="--tc:#CE1126"><small>Stage 3 · Your first job</small><h3>Switch to a work permit</h3><p>Change status with a job related to your studies that meets the salary threshold. Higher-skilled roles open the multi-year Talent permits and the EU Blue Card.</p></li><li style="--tc:#B07A00"><small>Stage 4 · Long-term residence</small><h3>Get a 10-year resident card</h3><p>After five years of legal residence, you can apply for a 10-year resident card. You need B1 French and must pass the civic exam.</p></li><li style="--tc:#7A2FD0"><small>Stage 5 · Citizenship</small><h3>Become a French citizen</h3><p>If you earned a French higher-education diploma after at least two years of study in France, you can apply after just 2 years of residence. You need B2 French and must pass the civic exam (32 out of 40).</p></li></ol><div class="pw-navs" aria-hidden="true"><div class="pw-nav"><span class="pw-a off">&#8249;</span><span class="pw-c">1 / 5</span><label for="pws2" class="pw-a">&#8250;</label></div><div class="pw-nav"><label for="pws1" class="pw-a">&#8249;</label><span class="pw-c">2 / 5</span><label for="pws3" class="pw-a">&#8250;</label></div><div class="pw-nav"><label for="pws2" class="pw-a">&#8249;</label><span class="pw-c">3 / 5</span><label for="pws4" class="pw-a">&#8250;</label></div><div class="pw-nav"><label for="pws3" class="pw-a">&#8249;</label><span class="pw-c">4 / 5</span><label for="pws5" class="pw-a">&#8250;</label></div><div class="pw-nav"><label for="pws4" class="pw-a">&#8249;</label><span class="pw-c">5 / 5</span><span class="pw-a off">&#8250;</span></div></div></div></div>
   </div>
   <div class="wrap pw-after"><div class="alumni"><svg width="22" height="22" style="flex:none;color:var(--accent-ink)"><use href="#i-plane"/></svg><span><b>Exclusive for Indian Graduates:</b> Complete a French Master's (at least 1 semester in France) and qualify for a 5-year short-stay Schengen visa for future visits (non-work).</span></div></div>
 </section>
