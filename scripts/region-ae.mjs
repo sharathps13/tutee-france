@@ -89,6 +89,7 @@ export const AE = [
    '<p class="fc-sum">International student lenders, and our Indian partners for eligible Indian students. We compare what you qualify for.</p>'],
 
   // ---------- pathway ----------
+  ['It lasts 12 months and cannot be renewed. Indian graduates get 2 years.</p></div></li>', 'It lasts 12 months and cannot be renewed. Graduates with an Indian passport get 2 years.</p></div></li>'],
   ["<span><b>Exclusive for Indian Graduates:</b> Complete a French Master's (at least 1 semester in France) and qualify for a 5-year short-stay Schengen visa for future visits (non-work).</span>",
    "<span><b>Coming back later:</b> UAE nationals can visit France visa-free for short stays. With an Indian passport, a French Master's (at least 1 semester in France) qualifies you for a 5-year short-stay Schengen visa for future visits (non-work).</span>"],
 

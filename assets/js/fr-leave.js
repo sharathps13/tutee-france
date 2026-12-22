@@ -1,10 +1,11 @@
 /* "Wait! Are you sure you want to go?" — a styled reminder card shown when a visitor heads for the exit.
    Browsers do not let any page restyle, reword or replace the built-in "Leave site?" dialog that appears on
    closing or reloading a tab, so this page does not ask for that dialog at all. Instead the card appears while
-   the visitor can still be won back:
-   - desktop: when the pointer leaves the window through the top edge (towards the tab bar or close button);
-   - phones (no pointer): when the visitor switches away from the tab and comes back.
-   It shows at most once per visit, never in the first 6 seconds, and never after the profile review was requested. */
+   the visitor heads for the close button: when the mouse leaves the page upwards, through the top edge, towards
+   the tabs and the close button. Pages are never told when a tab is actually being closed, so that move is the
+   signal. Phones have no such move, so the card never shows on them (v80; it used to show when a phone visitor
+   came back to the tab). It shows at most once per visit, never in the first 6 seconds, never while a mouse
+   button is held (dragging or selecting) and never after the profile review was requested. */
 (function(){
   'use strict';
   var KEY='tc_fr_leave_shown',LEAD='tc_fr_lead_done',t0=Date.now(),shown=false,modal=null,lastFocus=null,engaged=false;
@@ -44,9 +45,10 @@
     requestAnimationFrame(function(){requestAnimationFrame(function(){if(modal)modal.classList.add('on');});});
     modal.querySelector('.lv-go').focus({preventScroll:true});
   }
-  /* exit intent: the pointer leaves the page through the top edge */
-  document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)show();});
-  /* phones: no pointer to watch, so show it when the visitor comes back to the tab */
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&window.matchMedia&&matchMedia('(pointer:coarse)').matches)show();});
+  /* exit intent, mouse only: the pointer leaves the page through the top edge while moving up */
+  var fine=!window.matchMedia||matchMedia('(hover:hover) and (pointer:fine)').matches,lastY=null;
+  document.addEventListener('mousemove',function(e){lastY=e.clientY;},{passive:true});
+  document.addEventListener('mouseout',function(e){if(!fine||e.relatedTarget||e.buttons)return;
+    if(e.clientY<=0&&(lastY===null||lastY<=80))show();});
   window.__tcLeave=show; /* for testing */
 })();

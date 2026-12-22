@@ -2489,6 +2489,20 @@ html.lzbg .off0,html.lzbg .off0 *,html.lzbg .off0 *::before,html.lzbg .off0 *::a
   .qk.open .qk-more{margin-bottom:14px}
 }
 @media (max-width:380px){#phases .ph-t{font-size:12px!important}#phases .ph-tab{padding:6px 5px!important}}
+/* ===== v80 phones: the pathway as a timeline (the passport stays on larger screens) ===== */
+.pw-tl{display:none}
+@media (max-width:700px){
+  #pb,#sbDocs,#pathway .sb-glow,#pathway .sb-sweep{display:none!important}
+  .pw-tl{display:block;list-style:none;margin:20px 0 0;padding:0}
+  .pw-tl>li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding-bottom:22px}
+  .pw-tl>li:last-child{padding-bottom:0}
+  .pw-tl>li:not(:last-child)::before{content:"";position:absolute;left:19px;top:42px;bottom:2px;width:2px;border-radius:2px;background:linear-gradient(var(--tc),color-mix(in srgb,var(--tc) 25%,transparent))}
+  .pw-n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#fff;font:700 17px/1 var(--display);box-shadow:0 8px 18px -10px var(--tc)}
+  .pw-tl small{display:block;margin-top:1px;font:700 11.5px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
+  :root[data-theme="dark"] .pw-tl small{color:#FBCB5C}
+  .pw-tl h3{margin:4px 0 6px;font-family:var(--display);font-size:20px;line-height:1.22;color:var(--ink)}
+  .pw-tl p{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink);opacity:.86}
+}
 /* ===== v79 phones: readable passport and review card ===== */
 @media (max-width:700px){
   /* passport: a solid navy cover with the stage number, and the stage text on a plain page (no foil or guilloche behind it) */
@@ -2767,7 +2781,7 @@ html.lzbg .off0,html.lzbg .off0 *,html.lzbg .off0 *::before,html.lzbg .off0 *::a
   <div class="wrap sb-wrap">
     <div class="sb-head reveal">
       <div><span class="kicker">Your pathway</span><h2>From student visa to <em>European career</em>—and beyond</h2>
-      <p class="lede">Your journey, page by page. Flip through five stamps, from your student visa to a French passport.</p></div>
+      <p class="lede">Your journey, step by step: five stages from your student visa to a French passport.</p></div>
       <div class="sb-clock" aria-hidden="true"><span>PARIS</span><b id="sbClock">--:--</b></div>
     </div>
     <div class="pb reveal" id="pb">
@@ -2797,6 +2811,8 @@ html.lzbg .off0,html.lzbg .off0 *,html.lzbg .off0 *::before,html.lzbg .off0 *::a
         <div class="pb-leaf" id="pbLeaf" aria-hidden="true"></div>
       </div>
     </div>
+    <!-- phones (v80): the five stages as a timeline; the passport above is for larger screens -->
+    <ol class="pw-tl"><li style="--tc:#2457C5"><span class="pw-n" aria-hidden="true">1</span><div><small>Stage 1 · From arrival</small><h3>Study on a long-stay student visa</h3><p>Validate your VLS-TS online within three months of arriving. You can work part-time, up to 964 hours a year, from your first day in France.</p></div></li><li style="--tc:#13693D"><span class="pw-n" aria-hidden="true">2</span><div><small>Stage 2 · After graduation</small><h3>Graduate and look for work</h3><p>Master's-level graduates can get a residence permit to job-hunt or start a business. It lasts 12 months and cannot be renewed. Indian graduates get 2 years.</p></div></li><li style="--tc:#CE1126"><span class="pw-n" aria-hidden="true">3</span><div><small>Stage 3 · Your first job</small><h3>Switch to a work permit</h3><p>Change status with a job related to your studies that meets the salary threshold. Higher-skilled roles open the multi-year Talent permits and the EU Blue Card.</p></div></li><li style="--tc:#B07A00"><span class="pw-n" aria-hidden="true">4</span><div><small>Stage 4 · Long-term residence</small><h3>Get a 10-year resident card</h3><p>After five years of legal residence, you can apply for a 10-year resident card. You need B1 French and must pass the civic exam.</p></div></li><li style="--tc:#7A2FD0"><span class="pw-n" aria-hidden="true">5</span><div><small>Stage 5 · Citizenship</small><h3>Become a French citizen</h3><p>If you earned a French higher-education diploma after at least two years of study in France, you can apply after just 2 years of residence. You need B2 French and must pass the civic exam (32 out of 40).</p></div></li></ol>
   </div>
   <div class="wrap pw-after"><div class="alumni"><svg width="22" height="22" style="flex:none;color:var(--accent-ink)"><use href="#i-plane"/></svg><span><b>Exclusive for Indian Graduates:</b> Complete a French Master's (at least 1 semester in France) and qualify for a 5-year short-stay Schengen visa for future visits (non-work).</span></div></div>
 </section>
@@ -2930,7 +2946,6 @@ html.lzbg .off0,html.lzbg .off0 *,html.lzbg .off0 *::before,html.lzbg .off0 *::a
     <div class="form-card" id="consultation-form">
       <h3>Request my France profile review</h3>
       <p class="sub">Takes about a minute.</p>
-      <figure class="enq-rev" id="enqReview" hidden></figure>
       <form id="enq" method="post" novalidate>
         <div class="field" data-f="name"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" aria-required="true" aria-describedby="f-name-err" placeholder="Priya Kumar"><span class="err" id="f-name-err"></span></div>
         <fieldset class="field ct-field" style="border:0;padding:0;margin:0 0 14px"><legend style="font-size:14px;font-weight:700;color:#E8F3F1;margin-bottom:8px;padding:0">Preferred contact</legend>

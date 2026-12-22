@@ -67,16 +67,17 @@ The client chose the phone layout per section in December 2026. These rules appl
 - **How it works:** one boarding pass at a time. Swipe it, or use the dots and arrows under it.
 - **What we do:** three stage tabs, each listing its services. There's no auto-advance on phones.
 - **Funding:** three short stacked cards. The `.fc-sum` sentences are shown only on phones.
-- **Pathway:** the passport at full size, with a smaller photo, larger text and arrows. The stage chips are hidden. Since v79 it has a solid navy cover with the stage number, and the stage text sits on a plain white page (dark navy in dark mode), with no foil or pattern behind it.
+- **Pathway (since v80):** a vertical timeline (`.pw-tl` in `index.html`) with all five stages in plain text. The passport, its photos and the floating documents are hidden on phones and keep working on tablet and desktop. The timeline is static HTML, so if a stage changes, update both the `ST` list in `fr-main.js` and `.pw-tl`.
 - **At a glance:** four key facts (`.gl-tiles`) and a "See all 11 facts" button that opens the table.
 - **FAQ:** topics with their questions. The quick answers open from "Show 9 more questions".
 - **Unchanged:** Why France, Universities, Loan partners, Family, Reviews, Let's begin and the footer keep the November (v59) phone layout.
 - **Since v79, on every screen:**
   - Loan partners comes before Funding support.
   - The "All 5 steps / stages in text" and "Family rules … in text" boxes are gone.
-- **Since v79, on phones:**
-  - Section intros are never cut off.
-  - The review card beside the form uses larger, darker text.
+- **Since v79, on phones:** section intros are never cut off.
+- **Since v80, on every screen:**
+  - The review card beside the form in Let's begin is gone.
+  - The "Wait! Are you sure you want to go?" card (`fr-leave.js`) shows only when a desktop mouse leaves the page through the top edge, towards the tabs or the close button. It never shows on phones or tablets, or when you switch tabs. Browsers don't tell a page that it's being closed, so this is the closest signal there is.
 
 ## How a lead travels
 
