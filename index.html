@@ -2160,27 +2160,60 @@ html.ux-solo .ux.show>.ux-bg{animation-name:uxSoloBg;animation-duration:.45s}
   .ut-fan .pc-mini:hover,.ut-fan .pc-mini:active{transform:rotate(var(--r)) translate(var(--x),calc(var(--y) - 10px))!important}
 }
 @media (max-width:700px) and (max-height:760px){.ut-fan{zoom:.66!important;height:340px!important;margin-top:16px!important}}
-/* ===== v86 phones: when the fan scrolls into view the postcards spread out from the v70 fan into a wider one,
-   then float gently, like the spread on hover on larger screens. (The resting fan keeps enough of each card showing
-   to tap.) fr-main.js adds .fan-js and toggles .spread with an
-   IntersectionObserver; without JavaScript or with reduced motion the v70 fan stays as it was. ===== */
+/* ===== v87 phones: the family baggage carousel at full size. Before, the whole belt was drawn for a ~600 px wide
+   screen and shrunk (zoom .56 to .74), so the text was 7 to 9 px. Now it is laid out for the phone at 1:1, with the
+   bags, tags and belt resized together so the proportions stay the same. ===== */
 @media (max-width:700px){
-  .ut-fan.fan-js .pc-mini{transition:transform .95s cubic-bezier(.22,1,.36,1),box-shadow .5s!important}
-  .ut-fan.fan-js.spread .pc-mini:nth-child(1){--r:-15deg!important;--x:-115px!important;--y:24px!important;transition-delay:0.14s}
-  .ut-fan.fan-js.spread .pc-mini:nth-child(2){--r:-7.5deg!important;--x:-58px!important;--y:6px!important;transition-delay:0.07s}
-  .ut-fan.fan-js.spread .pc-mini:nth-child(3){--r:0deg!important;--x:0px!important;--y:-6px!important;transition-delay:0s}
-  .ut-fan.fan-js.spread .pc-mini:nth-child(4){--r:7.5deg!important;--x:58px!important;--y:6px!important;transition-delay:0.07s}
-  .ut-fan.fan-js.spread .pc-mini:nth-child(5){--r:15deg!important;--x:115px!important;--y:24px!important;transition-delay:0.14s}
-  .ut-fan.fan-js.spread .pc-mini:nth-child(1) .pc-f{animation-delay:1.10s}
-  .ut-fan.fan-js.spread .pc-mini:nth-child(2) .pc-f{animation-delay:1.45s}
-  .ut-fan.fan-js.spread .pc-mini:nth-child(3) .pc-f{animation-delay:1.80s}
-  .ut-fan.fan-js.spread .pc-mini:nth-child(4) .pc-f{animation-delay:2.15s}
-  .ut-fan.fan-js.spread .pc-mini:nth-child(5) .pc-f{animation-delay:2.50s}
-  .ut-fan.fan-js .pc-mini:active{transition-delay:0s!important;transition-duration:.25s!important}
-  .ut-fan.fan-js.spread .pc-mini .pc-f{animation:pcBob 4.6s ease-in-out infinite both}
+  .lc-stage{zoom:1!important}
+  .lc-sign{margin-left:10px;margin-right:10px;padding:8px 12px;gap:4px 10px;font-size:10.5px;letter-spacing:.1em;border-radius:12px 12px 0 0}
+  .lc-sign b{padding:2px 7px;border-radius:5px}
+  .lc-belt{padding:16px 12px 30px;border-radius:22px}
+  .lc-slats{left:10px;right:10px;bottom:12px;height:28px;border-radius:10px}
+  .lc-slots{gap:10px}
+  .lc-slot{gap:10px;padding-bottom:4px;align-items:center}
+  .lc-bag,.lc-slot.s1 .lc-bag,.lc-slot.s2 .lc-bag{width:64px;height:82px}
+  .lc-ghost,.lc-slot.s2 .lc-ghost{left:0;bottom:auto;top:50%;width:64px;height:82px;margin-top:-41px;border-radius:14px;font-size:8.5px;letter-spacing:.1em}
+  .lc-tag-in{padding:10px 12px 10px 20px;border-radius:5px 10px 10px 5px}
+  .lc-tag-in::before{left:7px}
+  .lc-tag small{font-size:9.5px;letter-spacing:.12em}
+  .lc-tag b{font-size:17px;margin:2px 0 5px}
+  .lc-tag .st{font-size:10px;padding:2px 7px}
+  .lc-tag p{font-size:13px;line-height:1.45;margin-top:5px}
+  .lc-tag .code{font-size:12px;right:9px;top:9px}
+  .lc-tag small{color:#655B4B}
+  .lc-tabs button span{opacity:.9}
+  :root[data-theme="light"] .lc-tabs button:not([aria-selected="true"]) span{opacity:1;color:#4E5577}
+  :root[data-theme="light"] .fqa-ask b{color:#A00D26}
 }
+/* ===== v87 phones: a bigger review wheel (no zoom) that lets the page scroll past it; swiping is in fr-main.js ===== */
+@media (max-width:700px){
+  #stories .wheel{max-width:min(300px,80vw)!important;zoom:1!important;touch-action:pan-y}
+  #stories .w-item{width:56px;height:56px;margin:-28px 0 0 -28px;font-size:20px}
+  #stories .wheel-wrap{gap:22px!important;margin-top:18px!important}
+  #stories .wheel-hub .wh-count b{font-size:13px}
+  #stories .wheel-hub .wh-count span{font-size:11.5px}
+}
+/* ===== v87 phones: the postcards as a spread you can browse. When the fan scrolls into view the cards open out
+   from a stack into a wide spread across the screen, with one card in front. Swipe, tap a side card or tap a dot to
+   bring another card to the front; tapping the front card opens it in the explorer. fr-main.js adds .ut-spread and sets
+   --fx/--fy/--fr/--fs on each card. Larger screens keep the hover spread. ===== */
+.fan-dots{display:none}
+@media (max-width:700px){
+  .ut-fan.ut-spread{zoom:.78!important;height:400px!important;margin-top:14px!important;touch-action:pan-y}
+  .ut-fan.ut-spread .pc-mini{transform:translate(var(--fx,0px),var(--fy,0px)) rotate(var(--fr,0deg)) scale(var(--fs,1))!important;transition:transform .75s cubic-bezier(.2,.85,.25,1),box-shadow .5s,filter .5s!important;transition-delay:var(--fd,0s)!important}
+  .ut-fan.ut-spread .pc-mini:not(.is-front){filter:brightness(.93) saturate(.9)}
+  .ut-fan.ut-spread .pc-mini.is-front{box-shadow:0 36px 50px -24px rgba(0,0,0,.75)}
+  .ut-fan.ut-spread .pc-mini:active{transform:translate(var(--fx,0px),calc(var(--fy,0px) - 8px)) rotate(var(--fr,0deg)) scale(var(--fs,1))!important;transition-delay:0s!important;transition-duration:.25s!important}
+  .ut-fan.ut-spread .pc-mini.is-front .pc-f{animation:pcBob 4.6s ease-in-out 1.2s infinite both}
+  .fan-dots{display:flex;justify-content:center;gap:2px;margin:4px 0 0;position:relative;z-index:2}
+  .fan-dots button{width:30px;height:30px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .fan-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.5);transition:width .3s ease,background-color .3s ease}
+  .fan-dots button[aria-current="true"]::before{width:22px;background:#FBCB5C}
+}
+@media (max-width:370px){.ut-fan.ut-spread{zoom:.72!important}}
+@media (min-width:400px) and (max-width:700px){.ut-fan.ut-spread{zoom:.84!important}}
 @keyframes pcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media (prefers-reduced-motion:reduce){.ut-fan.fan-js .pc-mini .pc-f{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ut-fan.ut-spread .pc-mini{transition:none!important}.ut-fan.ut-spread .pc-mini .pc-f{animation:none!important}}
 
 /* ===== v71: copy refresh + Google reviews ===== */
 #consultation-form{scroll-margin-top:calc(96px + env(safe-area-inset-top,0px))}

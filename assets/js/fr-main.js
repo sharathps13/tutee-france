@@ -398,10 +398,42 @@ var __fanInit=lazyRun('#universities',function(){var pick=[0,1,7,8,23],pos=[[-14
     try{w=window.open('','_blank');if(w){try{w.name='tcx:'+(i!=null?i:-1)+':'+th;}catch(_){}w.document.open();w.document.write(h);w.document.close();return;}}catch(_){}
     openUX(e,i);}
   $$('.pc-mini',fan).forEach(function(b){b.addEventListener('click',function(e){tab(e,+b.dataset.i);});});
-  /* v86 phones: deal the cards out into a wider fan when the fan is in view, and stack them again once it has left,
-     so it plays each time you scroll back (the CSS only acts up to 700 px wide) */
-  if(!reduce&&'IntersectionObserver' in window){fan.classList.add('fan-js');new IntersectionObserver(function(es){var en=es[es.length-1];
-    if(en.isIntersecting&&en.intersectionRatio>=.45)fan.classList.add('spread');else if(!en.isIntersecting)fan.classList.remove('spread');},{threshold:[0,.45]}).observe(fan);}
+  /* v87 phones (up to 700 px): the postcards as a spread you can browse. They open out from a stack when the fan
+     scrolls into view (and stack again once it has left, so it plays each visit). Swipe, tap a side card or a dot to
+     bring a card to the front; tapping the front card opens the explorer as before. The CSS (.ut-spread) only acts on phones. */
+  (function(){var mq=window.matchMedia&&matchMedia('(max-width:700px)');if(!mq)return;
+    var cards=$$('.pc-mini',fan),n=cards.length,mid=Math.floor(n/2),front=mid,on=false,open=false,dots=null,io=null,z0=cards.map(function(c){return c.style.zIndex;});
+    var X=[0,92,134],Y=[0,18,44],R=[0,8,15],S=[1,.86,.72];
+    function lay(stag){cards.forEach(function(c,i){var k=i-front,a=Math.abs(k),s=k<0?-1:1,m=Math.min(a,2),x=a>2?a-2:0,
+        v=open?[s*(X[m]+x*14),Y[m]+x*6,s*(R[m]+x*3),S[m]-x*.04]:[s*a*32,a*5,s*a*3,1-a*.02];/* closed: a narrow fan that still shows enough of each card to tap */
+        c.style.setProperty('--fx',(k?v[0]:0)+'px');c.style.setProperty('--fy',v[1]+'px');c.style.setProperty('--fr',(k?v[2]:0)+'deg');
+        c.style.setProperty('--fs',v[3]);c.style.setProperty('--fd',(stag&&open?a*.07:0)+'s');c.style.zIndex=20-a;c.classList.toggle('is-front',k===0);});
+      if(dots)$$('button',dots).forEach(function(d,i){d.setAttribute('aria-current',String(i===front));});}
+    function go(i){front=Math.max(0,Math.min(n-1,i));open=true;lay();}
+    function start(){if(on)return;on=true;fan.classList.add('ut-spread');open=false;front=mid;lay();
+      if(!dots){dots=document.createElement('div');dots.className='fan-dots';dots.setAttribute('role','group');dots.setAttribute('aria-label','Postcards');
+        dots.innerHTML=cards.map(function(c,i){return '<button type="button" aria-label="Show '+String(UNIS[+c.dataset.i].n).replace(/"/g,'&quot;')+'"></button>';}).join('');
+        fan.parentNode.insertBefore(dots,fan.nextSibling);$$('button',dots).forEach(function(d,i){d.addEventListener('click',function(){go(i);});});}
+      lay();
+      if('IntersectionObserver' in window){io=new IntersectionObserver(function(es){var en=es[es.length-1];
+          if(en.isIntersecting&&en.intersectionRatio>=.4){if(!open){open=true;lay(true);}}else if(!en.isIntersecting&&open){open=false;front=mid;lay();}},{threshold:[0,.4]});io.observe(fan);}
+      else{open=true;lay();}}
+    function stop(){if(!on)return;on=false;if(io){io.disconnect();io=null;}fan.classList.remove('ut-spread');
+      cards.forEach(function(c,i){['--fx','--fy','--fr','--fs','--fd'].forEach(function(p){c.style.removeProperty(p);});c.style.zIndex=z0[i];c.classList.remove('is-front');});}
+    /* a tap on a side card brings it to the front instead of opening it (capture runs before the card's own handler) */
+    fan.addEventListener('click',function(e){if(!on)return;var b=e.target.closest&&e.target.closest('.pc-mini');if(!b)return;var i=cards.indexOf(b);
+      if(!open||i!==front){e.preventDefault();e.stopImmediatePropagation();go(i);}},true);
+    var x0=null,y0=0;
+    fan.addEventListener('touchstart',function(e){if(!on)return;var t=e.touches[0];x0=t.clientX;y0=t.clientY;},{passive:true});
+    /* taps are handled here, with the card that is really under the finger: the browser's tap targeting can pick a card
+       lying underneath in this overlapping, rotated stack. preventDefault stops the click that would follow. */
+    fan.addEventListener('touchend',function(e){if(!on||x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+      if(Math.abs(dx)<10&&Math.abs(dy)<10){var el=document.elementFromPoint(t.clientX,t.clientY),b=el&&el.closest&&el.closest('.pc-mini');if(!b||!fan.contains(b))return;
+        e.preventDefault();var i=cards.indexOf(b);if(open&&i===front)tab(e,+b.dataset.i);else go(i);return;}
+      if(Math.abs(dx)<30||Math.abs(dx)<Math.abs(dy)*1.2)return;go(front+(dx<0?1:-1));},{passive:false});
+    function sync(){if(mq.matches)start();else stop();}
+    sync();try{mq.addEventListener('change',sync);}catch(_){mq.addListener(sync);}
+  })();
 
   $('#utOpen').addEventListener('click',function(e){tab(e,null);});
 });
@@ -750,9 +782,15 @@ var TC_REVIEWS={
     if(n>1){
       var wt=0;wh.addEventListener('wheel',function(e){e.preventDefault();var now=Date.now();if(now-wt<260)return;wt=now;user(cur+(e.deltaY>0||e.deltaX>0?1:-1));},{passive:false});
       wh.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();user(cur+1);}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();user(cur-1);}});
-      var sa=null;wh.addEventListener('pointerdown',function(e){if(e.target.closest('.w-item'))return;var r=wh.getBoundingClientRect();sa=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);wh.setPointerCapture(e.pointerId);});
+      var sa=null;wh.addEventListener('pointerdown',function(e){if(e.target.closest('.w-item')||e.pointerType==='touch')return;/* v87: touch uses the swipe below */var r=wh.getBoundingClientRect();sa=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);wh.setPointerCapture(e.pointerId);});
       wh.addEventListener('pointermove',function(e){if(sa===null)return;var r=wh.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2),d=(a-sa)*180/Math.PI;if(d>180)d-=360;if(d<-180)d+=360;if(Math.abs(d)>360/n*.8){sa=a;user(cur+(d>0?-1:1));}});
-      wh.addEventListener('pointerup',function(){sa=null;});wh.addEventListener('pointercancel',function(){sa=null;});}
+      wh.addEventListener('pointerup',function(){sa=null;});wh.addEventListener('pointercancel',function(){sa=null;});
+      /* v87: a sideways swipe on the wheel or the review card moves to the next (swipe left) or previous review */
+      var sx=null,sy=0;[wh,q].forEach(function(el){
+        el.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+        el.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+          if(Math.abs(dx)<35||Math.abs(dx)<Math.abs(dy)*1.2)return;user(cur+(dx<0?1:-1));},{passive:true});});
+      var hint=$('.w-hint',sec);if(hint&&window.matchMedia&&matchMedia('(hover:none)').matches)hint.textContent='Swipe for the next review';}
     window.addEventListener('resize',draw);
     set(0);requestAnimationFrame(function(){first=false;draw();});
     if(n>1&&!reduce&&'IntersectionObserver' in window)new IntersectionObserver(function(e){clearInterval(auto);if(e[0].isIntersecting&&!touched)auto=setInterval(function(){q.setAttribute('aria-live','off');set(cur+1);},6000);}).observe(wh);}

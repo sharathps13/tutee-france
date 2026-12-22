@@ -87,11 +87,16 @@ The client chose the phone layout per section in December 2026. These rules appl
   - The "Wait! Are you sure you want to go?" card (`fr-leave.js`) shows only when a desktop mouse leaves the page through the top edge, towards the tabs or the close button. It never shows on phones or tablets, or when you switch tabs. Browsers don't tell a page that it's being closed, so this is the closest signal there is.
 - **Since v86, on phones:**
   - Sections sit closer together. The cross-fade between sections (`--seam`) is 40 px instead of 72 px, and the lead-in above each section's content is 12 px instead of 24 px (the seam code in `fr-main.js`). The phone page is about 500 px shorter.
-  - The university postcards spread out into a wider fan when the fan scrolls into view, then float gently. They fold back when you scroll away, so it plays again next time. This is the `fan-js` / `spread` CSS and an IntersectionObserver in `fr-main.js`. With reduced motion, the cards stay still.
 - **Since v86, the explorer tab (on every screen):**
   - It opens faster. It no longer loads the hero photo, and the rest of the page stays hidden (`display:none`) until you leave the explorer. Its entrance fade is shorter.
   - On leaving the explorer (Back, Escape, or a card's enquiry button), `endSolo()` shows the page and loads Tutee AI, the news bar and the exit card. Before v86, leaving through Escape or a card's button left a blank page.
   - The small blue dot at the bottom was the empty compare bar (`.tray`) showing through, and it's fixed.
+- **Since v87, on phones:**
+  - **University postcards:** they're bigger and open out from a narrow fan into a wide spread across the screen when you scroll to them, with one card in front.
+    - Swipe sideways, tap a side card or tap a dot to bring another card to the front. Tapping the front card opens it in the explorer.
+    - The code is the `.ut-spread` CSS and the v87 block in the fan code in `fr-main.js`, which sets `--fx/--fy/--fr/--fs` on each card. Taps are handled on `touchend` with the card that is really under the finger.
+  - **Student stories:** the review wheel is 300 px wide (it was zoomed down to about 190 px), and the page scrolls normally when you touch it. Swiping left or right on the wheel or the review card moves to the next or previous review.
+  - **Family baggage carousel:** it's laid out for the phone at full size instead of a 600 px design shrunk to 56–74%. The bags, tags and belt are resized together, and the text is 10–17 px instead of 7–9 px.
 
 ## How a lead travels
 
