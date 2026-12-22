@@ -1,9 +1,10 @@
 // UAE version of the France page: the text that differs from the India version (index.html).
 //
-// scripts/build-regions.mjs copies index.html to index-ae.html and swaps each
-// [India text, UAE text] pair below (every occurrence). Netlify then serves
-// index-ae.html to visitors in the UAE (see the Country rule in netlify.toml);
-// India and every other country get index.html.
+// scripts/build-regions.mjs copies index.html to ae.html and swaps each
+// [India text, UAE text] pair below (every occurrence). The UAE page is at /ae:
+// netlify.toml sends visitors in the UAE there from /, unless they chose the
+// India page with the switch in the footer or the phone menu. India and every
+// other country get index.html at /.
 //
 // When you edit a sentence on the page that appears in the left column here,
 // update the left column too, or the UAE page keeps the old India wording.

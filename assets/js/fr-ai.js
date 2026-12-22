@@ -4,7 +4,7 @@
 var D=window.__TC||{},FAQ=D.FAQ||[],UNIS=D.UNIS||[],HOW=D.HOW||[],ST=D.ST||window.__TCST||[];
 var KIND={uni:'University',ge:'Grande école',biz:'Business school'};
 var FORM='#enquire',MAIL='business@tuteeconnect.com';
-/* the UAE version of the page (index-ae.html) carries data-region="ae" */
+/* the UAE version of the page (ae.html, served at /ae) carries data-region="ae" */
 var AE=document.documentElement.getAttribute('data-region')==='ae',WA=AE?'https://wa.me/971553799068':'https://wa.me/917358364959';
 var LOANS=['Auxilo','Avanse','Axis Bank','Credila Education Loan','ICICI Bank','IDFC FIRST Bank','InCred','MPOWER Financing','Poonawalla Fincorp Education Loan','Prodigy Finance','Union Bank of India'];
 

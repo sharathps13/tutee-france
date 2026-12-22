@@ -11,7 +11,7 @@
 # The site is plain static HTML/CSS/JS plus one dependency-free function, so
 # there is nothing to install or compile and no package.json to drift. The one
 # build step, scripts/netlify-build.sh (sh, plus Node for one small script with
-# no dependencies), builds the UAE version of the page (index-ae.html), fills in
+# no dependencies), builds the UAE version of the page (ae.html, at /ae), fills in
 # the site's absolute address for the canonical link, social tags, JSON-LD and
 # sitemap.xml, and marks deploy previews noindex. It never fails a deploy.
 # Set SITE_URL in the Netlify environment variables to pin the address;
@@ -45,24 +45,63 @@
 # rewrite back: a forced rule wins over the function's own path and points at an
 # address that no longer exists, so every enquiry would 404.
 
-# Regional versions. Visitors in the United Arab Emirates get the UAE version of
-# the page (index-ae.html, built from index.html by scripts/netlify-build.sh) at
-# the same address; India and every other country get index.html. Netlify picks
-# the rule from the visitor's IP address. force = true because index.html exists.
-# To check from outside the UAE, open /index-ae.html directly.
+# Regional versions (v83; the same scheme as irelandtutee.netlify.app).
+#   /    the India page (index.html), which is also what the rest of the world sees.
+#   /ae  the UAE page (ae.html, built from index.html by scripts/netlify-build.sh).
+# Visitors in the UAE who open / are sent to /ae; nobody is sent away from /ae.
+# The "See our UAE page" / "See our India page" links in the footer and the phone
+# menu remember the visitor's choice for 180 days in a cookie, tc_uae or tc_india
+# (set by assets/js/fr-boot.js), and these rules read it before the country.
+# The first rule that matches wins. force = true because index.html exists.
+# To check the UAE page from anywhere, open /ae.
 [[redirects]]
   from = "/"
-  to = "/index-ae.html"
+  to = "/index.html"
   status = 200
+  force = true
+  conditions = {Cookie = ["tc_india"]}
+
+[[redirects]]
+  from = "/"
+  to = "/ae"
+  status = 302
+  force = true
+  conditions = {Cookie = ["tc_uae"]}
+
+[[redirects]]
+  from = "/"
+  to = "/ae"
+  status = 302
   force = true
   conditions = {Country = ["AE"]}
 
 [[redirects]]
   from = "/index.html"
-  to = "/index-ae.html"
+  to = "/index.html"
   status = 200
   force = true
+  conditions = {Cookie = ["tc_india"]}
+
+[[redirects]]
+  from = "/index.html"
+  to = "/ae"
+  status = 302
+  force = true
+  conditions = {Cookie = ["tc_uae"]}
+
+[[redirects]]
+  from = "/index.html"
+  to = "/ae"
+  status = 302
+  force = true
   conditions = {Country = ["AE"]}
+
+# The UAE page's address before v83.
+[[redirects]]
+  from = "/index-ae.html"
+  to = "/ae"
+  status = 301
+  force = true
 
 # Repository files that are not part of the website. Netlify publishes the
 # whole folder, so without these rules /README.md, the Apps Script source and

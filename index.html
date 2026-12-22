@@ -2492,6 +2492,20 @@ html.lzbg .off0,html.lzbg .off0 *,html.lzbg .off0 *::before,html.lzbg .off0 *::a
   .qk.open .qk-more{margin-bottom:14px}
 }
 @media (max-width:380px){#phases .ph-t{font-size:12px!important}#phases .ph-tab{padding:6px 5px!important}}
+/* ===== v83 India / UAE switch (footer on every screen, phone menu): each page shows the link to the other one ===== */
+html[data-region="ae"] [data-region-only="in"],html:not([data-region="ae"]) [data-region-only="ae"]{display:none!important}
+.tf-region{margin:14px 0 0;font-size:14px;line-height:1.5;color:#4E5A6B}
+.tf-region a{color:#0F2462;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tf-region a:hover{color:#8C0304}
+:root[data-theme="dark"] .tf-region{color:#B4BED3}
+:root[data-theme="dark"] .tf-region a{color:#fff}
+:root[data-theme="dark"] .tf-region a:hover{color:#FBCB5C}
+.mm-region{grid-column:1/-1;margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--bar-ink);opacity:.92}
+.mm-region>span{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px}
+.mm-region img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+#mobileMenu .mm-region a{display:inline-flex;align-items:center;min-height:44px;padding:0;border-radius:0;background:none;color:inherit;font-size:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#mobileMenu .mm-region a::after{content:none}
+@media (max-width:700px){.tf-region a{display:inline-flex;align-items:center;min-height:44px}}
 /* ===== v81 phones: the pathway as a stepper and one stage card (the passport stays on larger screens) ===== */
 .pw-m{display:none}
 @media (max-width:700px){
@@ -2640,6 +2654,7 @@ html.lzbg .off0,html.lzbg .off0 *,html.lzbg .off0 *::before,html.lzbg .off0 *::a
   <nav class="mobile-menu" id="mobileMenu" hidden aria-label="Mobile">
     <a href="#why">Why France</a><a href="#how">How it works</a><a href="#services">Services</a><a href="#universities">Universities</a><a href="#afford">Funding</a><a href="#pathway">Pathway</a><a href="#faq">FAQ</a><a href="#consultation-form">France profile review</a>
     <div class="mm-extra"><button type="button" data-ask=""><span class="tai-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9zM18.5 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span>Ask Tutee AI</button><button type="button" class="mm-news"><i class="nr-dot" aria-hidden="true"></i>Latest news</button><button type="button" class="mm-theme" id="mmTheme" aria-pressed="false">Dark mode</button></div>
+    <p class="mm-region"><span data-region-only="in"><img src="img/flags/ae.svg" alt="" width="22" height="22" loading="lazy">In the UAE? <a href="/ae" data-set-region="ae">See our UAE page</a></span><span data-region-only="ae">Not in the UAE? <a href="/" data-set-region="in">See our India page</a></span></p>
   </nav>
   <div class="mm-shade" id="mmShade" hidden></div>
 </header>
@@ -3109,7 +3124,7 @@ html.lzbg .off0,html.lzbg .off0 *,html.lzbg .off0 *::before,html.lzbg .off0 *::a
           <li><span class="c-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="c-tx"><small>Email</small><a href="mailto:info@tuteeconnect.com">info@tuteeconnect.com</a></span></li>
           <li><span class="c-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="c-tx"><small>Website</small><a href="https://www.tuteeconnect.com" target="_blank" rel="noopener">www.tuteeconnect.com</a></span></li>
           <li class="c-note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>We reply within one working day</span></li>
-        </ul></div>
+        </ul><p class="tf-region"><span data-region-only="in">In the UAE? <a href="/ae" data-set-region="ae">See our UAE page</a></span><span data-region-only="ae">Not in the UAE? <a href="/" data-set-region="in">See our India page</a></span></p></div>
       </div>
       <div class="tf-bottom">
         <div class="row"><span>© 2026 Tutee Connect. All rights reserved. <span class="tf-legal"><a href="https://tuteeconnect.com/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a><a href="https://tuteeconnect.com/terms-and-conditions.html" target="_blank" rel="noopener">Terms and Conditions</a></span></span><span>University ranks: QS World University Rankings 2027. Rules change often, so your advisor confirms them for your case.</span></div>

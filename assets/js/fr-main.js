@@ -26,7 +26,7 @@ addEventListener('load',function(){var ric=window.requestIdleCallback||function(
   (function next(){if(!__lzIdle.length)return;ric(function(){var f=__lzIdle.shift();if(f)f();next();},{timeout:4000});})();});
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 
-/* ---------- region: index-ae.html (served to visitors in the UAE) carries data-region="ae" ---------- */
+/* ---------- region: ae.html (the UAE page, /ae) carries data-region="ae" ---------- */
 var AE=document.documentElement.getAttribute('data-region')==='ae';
 var WA=AE?'https://wa.me/971553799068':'https://wa.me/917358364959';
 /* ---------- nav ---------- */

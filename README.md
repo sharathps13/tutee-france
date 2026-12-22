@@ -12,7 +12,7 @@ The redesigned France page (v62, November 2026), with:
 ```
 index.html                     the landing page (plain HTML, no build step)
 img/                           hero photos, section photos, header logo
-assets/js/fr-boot.js           runs first: theme, hero photo, explorer-tab state
+assets/js/fr-boot.js           runs first: theme, hero photo, explorer-tab state, India/UAE switch cookie
 scripts/region-ae.mjs          the UAE version's wording (see "India and UAE versions")
 assets/js/fr-main.js           page interactions, university explorer, lead form
 assets/js/fr-ai.js             Tutee AI (local knowledge engine)
@@ -30,9 +30,16 @@ Every script is a same-origin file, because the Content-Security-Policy in `netl
 
 ## India and UAE versions
 
-Visitors in the UAE see a UAE version of the page; India and every other country see the India version (`index.html`). The address is the same for both.
+There are two versions of the page, with the same scheme as the Ireland site (irelandtutee.netlify.app):
 
-- **How it works:** on every deploy, `scripts/netlify-build.sh` runs `scripts/build-regions.mjs`, which copies `index.html` to `index-ae.html` and swaps in the UAE wording from `scripts/region-ae.mjs`. A rule in `netlify.toml` serves `index-ae.html` to visitors whose IP address is in the UAE (`Country = ["AE"]`).
+- **`/`** is the India version (`index.html`). India and every other country see it.
+- **`/ae`** is the UAE version (`ae.html`). Visitors in the UAE who open `/` are sent to `/ae`; nobody is sent away from `/ae`.
+
+
+- **How it works:** on every deploy, `scripts/netlify-build.sh` runs `scripts/build-regions.mjs`, which copies `index.html` to `ae.html` and swaps in the UAE wording from `scripts/region-ae.mjs`. Rules in `netlify.toml` send visitors whose IP address is in the UAE (`Country = ["AE"]`) from `/` to `/ae`. The old address `/index-ae.html` redirects to `/ae`.
+- **Manual switch (since v83):** the footer (every screen size) and the phone menu show "In the UAE? See our UAE page" on the India page and "Not in the UAE? See our India page" on the UAE page. `[data-region-only]` decides which line shows.
+  - A click remembers the choice for 180 days in a cookie, `tc_uae` or `tc_india`, set by `assets/js/fr-boot.js`.
+  - The `netlify.toml` rules read the cookie before the country, so a visitor in the UAE who picks the India page stays on it, and anyone who picked the UAE page is sent to `/ae` when they open `/`.
 - **What changes for the UAE:**
   - Dubai office, number and WhatsApp first.
   - Campus France UAE deadlines and steps, ending with the visa at VFS Global Abu Dhabi.
@@ -42,7 +49,7 @@ Visitors in the UAE see a UAE version of the page; India and every other country
   - The form starts at +971 and the journey card at Dubai.
 - **Scripts:** the scripts read `data-region="ae"` on `<html>` for their own UAE text, in `fr-main.js` (steps, FAQ chat, phone code, WhatsApp), `fr-ai.js` (Tutee AI) and `fr-news.js` (no India-only news).
 - **Editing:** when you change a sentence that has a UAE version, change it in `scripts/region-ae.mjs` too. The Netlify build log lists any India text it could no longer find (`[region] UAE: India text not found…`). Nothing breaks if it can't: that sentence simply stays in its India wording.
-- **Preview the UAE page:** open `/index-ae.html` on the live site, or run `node scripts/build-regions.mjs` locally and open `index-ae.html`.
+- **Preview the UAE page:** open `/ae` on the live site, or run `node scripts/build-regions.mjs` locally and open `ae.html`.
 
 ## Performance (v76)
 

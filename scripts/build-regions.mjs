@@ -1,6 +1,6 @@
-// Builds the UAE version of the page (index-ae.html) from index.html.
+// Builds the UAE version of the page (ae.html, served at /ae) from index.html.
 // Run by scripts/netlify-build.sh on every deploy; you can also run it locally
-// with `node scripts/build-regions.mjs` to preview index-ae.html.
+// with `node scripts/build-regions.mjs` to preview ae.html.
 // The text swaps live in scripts/region-ae.mjs. This never stops a deploy: if a
 // swap can't find its India text it logs it and carries on.
 import fs from 'node:fs';
@@ -26,5 +26,5 @@ for (const [start, a, b] of AE_SWAPS) {
   out = out.slice(0, sa) + out.slice(sb, eb) + out.slice(ea, sb) + out.slice(sa, ea) + out.slice(eb);
 }
 out = out.replace('<html lang="en"', '<html lang="en" data-region="ae"');
-fs.writeFileSync(path.join(root, 'index-ae.html'), out);
-log('index-ae.html written (' + (AE.length + AE_SWAPS.length - missing) + ' of ' + (AE.length + AE_SWAPS.length) + ' UAE changes applied)');
+fs.writeFileSync(path.join(root, 'ae.html'), out);
+log('ae.html written (' + (AE.length + AE_SWAPS.length - missing) + ' of ' + (AE.length + AE_SWAPS.length) + ' UAE changes applied)');

@@ -18,5 +18,7 @@ _navtest.html
 assets/img/photos/Claude outputs/
 .env
 
-# UAE version of the page: built from index.html on every Netlify deploy
+# UAE version of the page (/ae): built from index.html on every Netlify deploy
+ae.html
+# its name before v83
 index-ae.html
