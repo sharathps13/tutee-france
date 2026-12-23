@@ -1187,6 +1187,19 @@ if($('#copyMail'))$('#copyMail').addEventListener('click',function(){var t='busi
   c.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
     if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.3)return;var i=rs.findIndex(function(r){return r.checked;});go(i+(dx<0?1:-1));},{passive:true});
 })();
+/* ---------- v88 phones: tap a "Why France" card to read all of it in a popup (the cards are cut to a few lines on phones) ---------- */
+(function(){var cards=$$('#why .why-card');if(!cards.length||!window.matchMedia)return;var mq=matchMedia('(max-width:700px)'),pop=null,last=null;
+  function close(){if(!pop||!pop.classList.contains('show'))return;pop.classList.remove('show');document.removeEventListener('keydown',key,true);if(last)last.focus();}
+  function key(e){if(e.key==='Escape'){e.stopPropagation();close();}}
+  function open(c){if(!pop){pop=document.createElement('div');pop.className='wc-pop';pop.innerHTML='<div class="wc-box" role="dialog" aria-modal="true" aria-labelledby="wcT"><span class="glow" aria-hidden="true"></span><button type="button" class="wc-x" aria-label="Close">×</button><div class="num"></div><h3 id="wcT"></h3><p></p></div>';
+      document.body.appendChild(pop);pop.addEventListener('click',function(e){if(e.target===pop)close();});$('.wc-x',pop).addEventListener('click',close);}
+    last=c;$('.num',pop).textContent=$('.num',c).textContent;$('h3',pop).textContent=$('h3',c).textContent;$('p',pop).innerHTML=$('p',c).innerHTML;
+    void pop.offsetWidth;pop.classList.add('show');document.addEventListener('keydown',key,true);setTimeout(function(){$('.wc-x',pop).focus();},50);}
+  function sync(){cards.forEach(function(c){if(mq.matches){c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-haspopup','dialog');}else{c.removeAttribute('role');c.removeAttribute('tabindex');c.removeAttribute('aria-haspopup');}});if(!mq.matches)close();}
+  cards.forEach(function(c){c.addEventListener('click',function(e){if(!mq.matches||e.target.closest('a'))return;open(c);});
+    c.addEventListener('keydown',function(e){if(mq.matches&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(c);}});});
+  sync();try{mq.addEventListener('change',sync);}catch(_){mq.addListener(sync);}
+})();
 window.__fanInit=__fanInit;/* the footer link below sits outside this scope */
 window.__TC={FAQ:FAQ,UNIS:UNIS,HOW:HOW};
 })();

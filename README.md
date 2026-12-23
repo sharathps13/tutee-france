@@ -98,6 +98,11 @@ The client chose the phone layout per section in December 2026. These rules appl
   - **Student stories:** the review wheel is 300 px wide (it was zoomed down to about 190 px), and the page scrolls normally when you touch it. Swiping left or right on the wheel or the review card moves to the next or previous review.
   - **Family baggage carousel:** it's laid out for the phone at full size instead of a 600 px design shrunk to 56–74%. The bags, tags and belt are resized together, and the text is 10–17 px instead of 7–9 px.
 
+- **Since v88:**
+  - The "1,700+" Why France card is titled "Courses taught in English" (every screen).
+  - On phones, tapping a Why France card (it shows a + badge) opens a popup with its full text (`.wc-pop`, in `fr-main.js`). Close it with ×, a tap outside or Esc.
+  - On phones the footer continues the dark "Bienvenue en France" panel in light and dark mode, with no dividing line. The CSS is the "v88 phones" block.
+
 ## How a lead travels
 
 ```
