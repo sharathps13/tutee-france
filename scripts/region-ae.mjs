@@ -63,8 +63,8 @@ export const AE = [
   // ---------- why France ----------
   ["and a 2-year post-study work pathway exclusively for Indian master's graduates.</p>", "and up to two years after your master’s to find work in France.</p>"],
   ['—with strong Indian student networks across Paris, Lyon, Lille, and Toulouse.</p>', ', with international student communities in every major city, from Paris and Lyon to Lille and Toulouse.</p>'],
-  ['<div class="num" data-count="24" data-suffix=" mo">24 mo</div><h3>Time to find work</h3><p>Indian graduates with a French master\'s can stay for 2 years to look for a job or start a business.</p>',
-   '<div class="num" data-count="24" data-prefix="12–" data-suffix=" mo">12–24 mo</div><h3>Time to find work</h3><p>After a French master’s you can stay 12 months to look for a job or start a business; Indian passport holders get 24 months.</p>'],
+  ['<div class="num" data-count="24" data-suffix=" months">24 months</div><h3>Time to find work</h3><p>Indian graduates with a master\'s degree can stay back for 2 years to look for a job or start a business.</p>',
+   '<div class="num" data-count="24" data-prefix="12–" data-suffix=" months">12–24 months</div><h3>Time to find work</h3><p>After a French master’s you can stay 12 months to look for a job or start a business; Indian passport holders get 24 months.</p>'],
 
   // ---------- how it works (the step panel itself comes from fr-main.js) ----------
   ['<p class="lede">Deadlines depend on your programme route: Campus France India lists 15 January 2027 as the registration deadline for applicable DAP and Hors DAP routes. Click a step to see your exact roadmap.</p>',

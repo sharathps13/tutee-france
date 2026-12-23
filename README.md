@@ -103,6 +103,8 @@ The client chose the phone layout per section in December 2026. These rules appl
   - On phones, tapping a Why France card (it shows a + badge) opens a popup with its full text (`.wc-pop`, in `fr-main.js`). Close it with ×, a tap outside or Esc.
   - On phones the footer continues the dark "Bienvenue en France" panel in light and dark mode, with no dividing line. The CSS is the "v88 phones" block.
 
+- **Since v89 (every screen):** the footer continues the dark "Bienvenue en France" panel as one section, with no visible join, in light and dark mode. The "Time to find work" card shows "24 months" and the new wording (the UAE page shows "12–24 months").
+
 ## How a lead travels
 
 ```

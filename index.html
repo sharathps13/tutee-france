@@ -2704,9 +2704,10 @@ html[data-region="ae"] [data-region-only="in"],html:not([data-region="ae"]) [dat
 .wc-pop{display:none}
 @media (max-width:700px){
   .why-card[role="button"]{cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .why-card[role="button"]::after{content:"+";position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--body);color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
+  .why-card[role="button"]::after{content:"+";position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--body);color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
   :root[data-theme="light"] .why-card[role="button"]::after{color:#2457C5;background:#EEF3FF;border-color:rgba(36,87,197,.25)}
   .why-card[role="button"]:active{transform:scale(.98)}
+  .why-card[role="button"] p{padding-right:22px}
   .wc-pop{display:flex;position:fixed;inset:0;z-index:200;align-items:flex-end;justify-content:center;padding:16px 12px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(5,11,30,0);transition:background .3s ease;pointer-events:none;visibility:hidden}
   .wc-pop.show{background:rgba(5,11,30,.55);pointer-events:auto;visibility:visible}
   .wc-box{position:relative;width:100%;max-width:440px;border-radius:24px;padding:26px 22px 22px;background:#0F1A35;color:#E8EDF8;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transform:translateY(40px);opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s ease;overflow:hidden}
@@ -2719,22 +2720,31 @@ html[data-region="ae"] [data-region-only="in"],html:not([data-region="ae"]) [dat
   .wc-box p{position:relative;margin:0;font-size:16px;line-height:1.6;opacity:.9}
   .wc-x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;font-size:22px;line-height:1;cursor:pointer;background:rgba(255,255,255,.12);color:inherit}
   :root[data-theme="light"] .wc-x{background:#F0F3FA}
-  /* footer: one dark panel from "Bienvenue en France" to the bottom, in light and dark mode */
-  .f-cta{border-bottom:0!important}
-  :root[data-theme] .tf{background:#06101E;color:#B4BED3;--tf-ink:#E8EDF8;--tf-line:rgba(232,237,248,.13)}
-  :root[data-theme] .tf-logo{background:#F2F6F8}
-  :root[data-theme] .tf h3{color:#FF9AA0}
-  :root[data-theme] .tf-brand p,:root[data-theme] .tf-stats span,:root[data-theme] .tf-bottom,:root[data-theme] .tf-contact li.c-note{color:#B4BED3}
-  :root[data-theme] .tf-dest>*:not(.on),:root[data-theme] .tf-contact li:not(.c-note){background:#0F1A35;border-color:rgba(232,237,248,.13)}
-  :root[data-theme] .tf-contact li.c-note{background:rgba(255,255,255,.06)}
-  :root[data-theme] .tf-region{color:#B4BED3}
-  :root[data-theme] .tf-region a{color:#fff}
-  :root[data-theme] .tf-region a:hover{color:#FBCB5C}
-  :root[data-theme] .tf{background:radial-gradient(420px 260px at 20% 0,rgba(168,18,28,.32),transparent 70%),radial-gradient(380px 300px at 100% 10%,rgba(247,148,29,.12),transparent 70%),linear-gradient(180deg,rgba(6,13,32,0) 0,#060D20 240px)!important;padding-top:6px}
-  :root[data-theme] .tf-region{color:#B4BED3}
-  :root[data-theme] .tf-region a{color:#fff}
 }
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.wc-pop,.wc-box{transition:none!important}}
+/* ===== v89 (every screen): the footer continues the dark "Bienvenue en France" panel as one section, in light and
+   dark mode. The panel's glow is no longer cut off at its edge, and the footer below it has no background of its own
+   at the top, so there is no visible join. ===== */
+footer{background:#060D20}
+footer .f-cta{overflow:visible;border-bottom:0!important}
+footer .tf{position:relative;z-index:1}
+:root[data-theme] .tf{background:#06101E;color:#B4BED3;--tf-ink:#E8EDF8;--tf-line:rgba(232,237,248,.13)}
+:root[data-theme] .tf-logo{background:#F2F6F8}
+:root[data-theme] .tf h3{color:#FF9AA0}
+:root[data-theme] .tf-brand p,:root[data-theme] .tf-stats span,:root[data-theme] .tf-bottom,:root[data-theme] .tf-contact li.c-note{color:#B4BED3}
+:root[data-theme] .tf-dest>*:not(.on),:root[data-theme] .tf-contact li:not(.c-note){background:#0F1A35;border-color:rgba(232,237,248,.13)}
+:root[data-theme] .tf-contact li.c-note{background:rgba(255,255,255,.06)}
+:root[data-theme] .tf-region{color:#B4BED3}
+:root[data-theme] .tf-region a{color:#fff}
+:root[data-theme] .tf-region a:hover{color:#FBCB5C}
+:root[data-theme] .tf{background:radial-gradient(420px 260px at 20% 0,rgba(168,18,28,.32),transparent 70%),radial-gradient(380px 300px at 100% 10%,rgba(247,148,29,.12),transparent 70%),linear-gradient(180deg,rgba(6,13,32,0) 0,#060D20 240px)!important;padding-top:6px}
+:root[data-theme] .tf-region{color:#B4BED3}
+:root[data-theme] .tf-region a{color:#fff}
+:root[data-theme] .tf{background:linear-gradient(180deg,transparent 0,transparent 160px,rgba(6,13,32,.85) 420px,#060D20 640px)!important;padding-top:6px}
+/* v90: less red. The maroon glow stays small and faint behind the panel, and the footer accents are gold. */
+.f-cta .blob-bg.b2{opacity:.18!important;bottom:-120px}
+:root[data-theme] .tf-stats svg{color:#FBCB5C}
+:root[data-theme] .tf h3{color:#FBCB5C}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2831,7 +2841,7 @@ html[data-region="ae"] [data-region-only="in"],html:not([data-region="ae"]) [dat
       <article class="why-card reveal"><span class="glow morph"></span><div class="num" data-count="400000" data-prefix="" data-suffix="+">400,000+</div><h3>International students</h3><p>Home to 400,000+ international students—with strong Indian student networks across Paris, Lyon, Lille, and Toulouse.</p></article>
       <article class="why-card reveal"><span class="glow morph"></span><div class="num" data-count="4">4</div><h3>In the world's top 100</h3><p>PSL, IP Paris, Sorbonne, and Paris-Saclay rank in the QS 2027 Top 100—alongside triple-accredited French business schools.</p></article>
       <article class="why-card reveal"><span class="glow morph"></span><div class="num" data-count="1700" data-suffix="+">1,700+</div><h3>Courses taught in English</h3><p>Start with zero French required. Most master's programmes include a paid <em>stage</em> (internship) built into the curriculum.</p></article>
-      <article class="why-card reveal"><span class="glow morph"></span><div class="num" data-count="24" data-suffix=" mo">24 mo</div><h3>Time to find work</h3><p>Indian graduates with a French master's can stay for 2 years to look for a job or start a business.</p></article>
+      <article class="why-card reveal"><span class="glow morph"></span><div class="num" data-count="24" data-suffix=" months">24 months</div><h3>Time to find work</h3><p>Indian graduates with a master's degree can stay back for 2 years to look for a job or start a business.</p></article>
     </div>
     <div class="why-foot"><p>Public universities and Grandes Écoles differ widely in structure, city living costs, and scholarship options. Not sure which combination fits your profile and budget?</p><a class="link-cta" href="#consultation-form">Request my France profile review <span class="arrow">→</span></a></div>
   </div>
